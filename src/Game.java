@@ -1,4 +1,3 @@
-
 /*
  * This code is protected under the Gnu General Public License (Copyleft), 2005 by
  * IBM and the Computer Science Teachers of America organization. It may be freely
@@ -14,7 +13,7 @@ import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
-import java.awt.MouseInfo;
+
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -22,12 +21,6 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.Timer;
-import java.awt.Toolkit;
-import java.awt.Dimension;
-
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
 
 /**
  * An abstract Game class which can be built into Pong.<br>
@@ -40,7 +33,7 @@ import java.awt.event.MouseMotionListener;
  * allow the programmer to add any objects to the game and set them up. When the
  * game begins, the <code>act</code> method is executed every millisecond. This
  * will allow the programmer to check for user input and respond to it.
- * Contributor: Hugo To, Mohammad Sadeghi, Raymond Tan
+ * 
  * @see GameObject
  */
 public abstract class Game extends JFrame {
@@ -48,103 +41,69 @@ public abstract class Game extends JFrame {
 	private boolean _initialized = false;
 	private ArrayList _ObjectList = new ArrayList();
 	private Timer _t;
-	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private int windowWidth = (int) screenSize.getWidth();
-	private int windowHeight = (int) screenSize.getHeight();
+
 	/**
-	 * <code>true</code> if the 'A' key is being held down
+	 * <code>true</code> if the 'Z' key is being held down
 	 */
-	private boolean leftKey = false;
+	private boolean p1Left = false;
 
 	/**
-	 * <code>true</code> if the 'D' key is being held down.
+	 * <code>true</code> if the 'X' key is being held down.
 	 */
-	private boolean rightKey = false;
+	private boolean p1Right = false;
 
 	/**
-	 * <code>true</code> if the 'W' key is being held down.
+	 * <code>true</code> if the 'N' key is being held down.
 	 */
-	private boolean upKey = false;
+	private boolean p2Left = false;
 
 	/**
-	 * <code>true</code> if the 'S' key is being held down.
+	 * <code>true</code> if the 'M' key is being held down.
 	 */
-	private boolean downKey = false;
-	/**
-	 * <code>true</code> if the mouse left button is being held down or clicked.
-	 */
-	private boolean mouseLeft = false;
-	private boolean spaceBar = false;
-	private int mouseX;
-	private int mouseY;
-
-	public boolean mouseLeftPressed() {
-		return this.mouseLeft;
-
-	}
-
-	public int getWindowWidth() {
-		return windowWidth;
-	}
-
-	public int getWindowHeight() {
-		return windowHeight;
-	}
+	private boolean p2Right = false;
 
 	/**
-	 * Returns <code>true</code> if the 'A' key is being pressed down
+	 * Returns <code>true</code> if the 'Z' key is being pressed down
 	 * 
-	 * @return <code>true</code> if the 'A' key is being pressed down
+	 * @return <code>true</code> if the 'Z' key is being pressed down
 	 */
-	public boolean AKeyPressed() {
-		return leftKey;
-	}
-	
-	
-	public boolean spaceBarKeyPressed() {
-		return spaceBar;
+	public boolean ZKeyPressed() {
+		return p1Left;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'D' key is being pressed down
+	 * Returns <code>true</code> if the 'X' key is being pressed down
 	 * 
-	 * @return <code>true</code> if the 'D' key is being pressed down
+	 * @return <code>true</code> if the 'X' key is being pressed down
 	 */
-	public boolean DKeyPressed() {
-		return rightKey;
+	public boolean XKeyPressed() {
+		return p1Right;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'W' key is being pressed down
+	 * Returns <code>true</code> if the 'N' key is being pressed down
 	 * 
-	 * @return <code>true</code> if the 'W' key is being pressed down
+	 * @return <code>true</code> if the 'N' key is being pressed down
 	 */
-	public boolean WKeyPressed() {
-		return upKey;
+	public boolean NKeyPressed() {
+		return p2Left;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'S' key is being pressed down
+	 * Returns <code>true</code> if the 'M' key is being pressed down
 	 * 
-	 * @return <code>true</code> if the 'S' key is being pressed down
+	 * @return <code>true</code> if the 'M' key is being pressed down
 	 */
-	public boolean SKeyPressed() {
-		return downKey;
-	}
-
-	public int getMouseX() {
-		return mouseX;
-	}
-
-	public int getMouseY() {
-		return mouseY;
+	public boolean MKeyPressed() {
+		return p2Right;
 	}
 
 	/**
 	 * When implemented, this will allow the programmer to initialize the game
 	 * before it begins running
-	 * Adding objects to the game and setting their initial positions should be
-	 * done here.
+	 * 
+	 * Adding objects to the game and setting their initial positions should be done
+	 * here.
 	 * 
 	 * @see GameObject
 	 */
@@ -153,18 +112,20 @@ public abstract class Game extends JFrame {
 	/**
 	 * When the game begins, this method will automatically be executed every
 	 * millisecond
-	 * This may be used as a control method for checking user input and
-	 * collision between any game objects
+	 * 
+	 * This may be used as a control method for checking user input and collision
+	 * between any game objects
 	 */
 	public abstract void act();
 
 	/**
-	 * Sets up the game and any objects
-	 * This method should never be called by anything other than a
-	 * <code>main</code> method after the frame becomes visible.
+	 * Sets up the game and any objects.
+	 *
+	 * This method should never be called by anything other than a <code>main</code>
+	 * method after the frame becomes visible.
 	 */
 	public void initComponents() {
-		getContentPane().setBackground(Color.black);
+		getContentPane().setBackground(Color.BLACK);
 		setup();
 		for (int i = 0; i < _ObjectList.size(); i++) {
 			GameObject o = (GameObject) _ObjectList.get(i);
@@ -175,51 +136,36 @@ public abstract class Game extends JFrame {
 
 	/**
 	 * Adds a game object to the screen
+	 * 
 	 * Any added objects will have their <code>act</code> method called every
 	 * millisecond
 	 * 
-	 * @param o
-	 *          the <code>GameObject</code> to add.
+	 * @param o the <code>GameObject</code> to add.
 	 * @see GameObject#act()
 	 */
 	public void add(GameObject o) {
 		_ObjectList.add(o);
-		//index zero adds all new content planes straight to the front.
-		getContentPane().add(o, 0);
+		getContentPane().add(o);
 	}
 
 	/**
 	 * Removes a game object from the screen
 	 * 
-	 * @param o
-	 *          the <code>GameObject</code> to remove
+	 * @param o the <code>GameObject</code> to remove
 	 * @see GameObject
 	 */
-	
-
 	public void remove(GameObject o) {
 		_ObjectList.remove(o);
 		getContentPane().remove(o);
 	}
 
-
-
-	public double getAngle(int x1, int y1, int x2, int y2) {
-		return Math.atan2(y2 - y1, x2 - x1);
-	}
-
-	public double getDistance(int x1, int y1, int x2, int y2) {
-		return Math.sqrt((y2 - y1) * (y2 - y1) + (x2 - x1) * (x2 - x1));
-	}
-
 	/**
 	 * Sets the millisecond delay between calls to <code>act</code> methods.
 	 * 
-	 * Increasisg the delay will make the game run "slower." The default delay
-	 * is 1 millisecond.
+	 * Increasing the delay will make the game run "slower." The default delay is 1
+	 * millisecond.
 	 * 
-	 * @param delay
-	 *              the number of milliseconds between calls to <code>act</code>
+	 * @param delay the number of milliseconds between calls to <code>act</code>
 	 * @see Game#act()
 	 * @see GameObject#act()
 	 */
@@ -229,6 +175,7 @@ public abstract class Game extends JFrame {
 
 	/**
 	 * Sets the background color of the playing field
+	 * 
 	 * The default color is black
 	 * 
 	 * @see java.awt.Color
@@ -239,23 +186,22 @@ public abstract class Game extends JFrame {
 
 	/**
 	 * The default constructor for the game.
-	 * The default window size is 400x400
+	 * 
+	 * The default window size is maximized, defaults to 400x400 when minimized
 	 */
-
 	public Game() {
-		setSize(getWindowWidth(), getWindowHeight());
-		getContentPane().setBackground(Color.black);
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
+		setSize(400, 400);
+		getContentPane().setBackground(Color.BLACK);
 		getContentPane().setLayout(null);
-		setUndecorated(true);// removes title bar and borders
-		setTitle("Polygon");
+		setTitle("Pong");
 
-		// Add window listener.\]
+		// Add window listener.
 		addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e) {
 				System.exit(0);
 			}
 		});
-
 		_t = new Timer(1, new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				act();
@@ -272,101 +218,39 @@ public abstract class Game extends JFrame {
 			public void keyPressed(KeyEvent e) {
 				char pressed = Character.toUpperCase(e.getKeyChar());
 				switch (pressed) {
-					case 'A':
-						leftKey = true;
-						break;
-					case 'D':
-						rightKey = true;
-						break;
-					case 'W':
-						upKey = true;
-						break;
-					case 'S':
-						downKey = true;
-						break;
-					case 27: // escape to close game
-						System.exit(0);
-					case 'P': // pauses game
-						PolygonGame.gamePause = true;
-						break;
-					case 'L': // game unpauses
-						PolygonGame.gamePause = false;
-						break;
-					case 32: // for dash ability spacebar
-						spaceBar = true;
-						break;
-					case 'M': // kills player 
-						Player.health=0;
-						break;
-					case 'N': // levels up player
-						Player.xpReq =0;
-						break;
-
+				case 'Z':
+					p1Left = true;
+					break;
+				case 'X':
+					p1Right = true;
+					break;
+				case 'N':
+					p2Left = true;
+					break;
+				case 'M':
+					p2Right = true;
+					break;
 				}
-
 			}
 
 			public void keyReleased(KeyEvent e) {
 				char released = Character.toUpperCase(e.getKeyChar());
 				switch (released) {
-					case 'A':
-						leftKey = false;
-						break;
-					case 'D':
-						rightKey = false;
-						break;
-					case 'W':
-						upKey = false;
-						break;
-					case 'S':
-						downKey = false;
-						break;
-					case 32:
-						spaceBar = false;
-						break;
+				case 'Z':
+					p1Left = false;
+					break;
+				case 'X':
+					p1Right = false;
+					break;
+				case 'N':
+					p2Left = false;
+					break;
+				case 'M':
+					p2Right = false;
+					break;
 				}
 			}
-
 		});
-		addMouseListener(new MouseListener() {
-			public void mouseClicked(MouseEvent e) {
-
-			}
-
-			public void mousePressed(MouseEvent e) {
-				if (e.getButton() == 1) {
-					Game.this.mouseLeft = true;
-				}
-
-			}
-
-			public void mouseReleased(MouseEvent e) {
-				if (e.getButton() == 1) {
-					Game.this.mouseLeft = false;
-				}
-
-			}
-
-			public void mouseEntered(MouseEvent e) {
-			}
-
-			public void mouseExited(MouseEvent e) {
-			}
-
-		});
-		addMouseMotionListener(new MouseMotionListener() {
-
-			public void mouseMoved(MouseEvent e) {
-				mouseX = e.getX();
-				mouseY = e.getY();
-			}
-
-			public void mouseDragged(MouseEvent e) {
-				mouseX = e.getX();
-				mouseY = e.getY();
-			}
-		});
-
 	}
 
 	/**
@@ -395,6 +279,19 @@ public abstract class Game extends JFrame {
 	 * Displays a dialog that says "Player 1 Wins!"
 	 *
 	 */
+	public void p1Wins() {
+		_WinDialog d = new _WinDialog(this, "Player 1 Wins!");
+		d.setVisible(true);
+	}
+
+	/**
+	 * Displays a dialog that says "Player 2 Wins!"
+	 *
+	 */
+	public void p2Wins() {
+		_WinDialog d = new _WinDialog(this, "Player 2 Wins!");
+		d.setVisible(true);
+	}
 
 	/**
 	 * Gets the pixel width of the visible playing field
@@ -414,4 +311,21 @@ public abstract class Game extends JFrame {
 		return getContentPane().getBounds().height;
 	}
 
+	class _WinDialog extends JDialog {
+		JButton ok = new JButton("OK");
+
+		_WinDialog(JFrame owner, String title) {
+			super(owner, title);
+			Rectangle r = owner.getBounds();
+			setSize(200, 100);
+			setLocation(r.x + r.width / 2 - 100, r.y + r.height / 2 - 50);
+			getContentPane().add(ok);
+			ok.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					_WinDialog.this.setVisible(false);
+					System.exit(0);
+					}
+			});
+		}
+	}
 }
