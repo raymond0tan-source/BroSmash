@@ -11,6 +11,9 @@ import java.awt.Toolkit;
 public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
+	// constants for logic
+	public static final int GRAVITY = 3; // acceleration of gravity
+
 	// constants for game loop
 	private static final int DELAY_TIME = 40; // delay in ms
 	private static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
@@ -53,11 +56,11 @@ public class BroSmash extends Game {
 	 * starts up the game
 	 */
 	public static void main(String[] args) {
-		BroSmash broSmash = new BroSmash();
-		broSmash.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
-		broSmash.setVisible(true);
-		broSmash.initComponents();
-		broSmash.setBackground(Color.BLACK);
+		BroSmash game = new BroSmash();
+		game.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+		game.setVisible(true);
+		game.initComponents();
+		game.setBackground(Color.BLACK);
 	}
 
 	/**
@@ -85,6 +88,7 @@ public class BroSmash extends Game {
 	 * sets all game objects needed to play
 	 */
 	public void createGame() {
-		
+		Player p1 = new Player(this, 100, 100);
+		add(p1);
 	}
 }

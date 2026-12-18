@@ -1,6 +1,6 @@
 
 
-public class platform extends GameObject {
+public class Platform extends GameObject {
 
 	@Override
 	public void act() {
