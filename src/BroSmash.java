@@ -22,6 +22,7 @@ public class BroSmash extends Game {
 
 	// fields for the main menu
 	private MainMenu mainMenu;
+	private WeaponSelect weaponSelect;
 
 	/**
 	 * Adds main menu
@@ -30,7 +31,10 @@ public class BroSmash extends Game {
 		mainMenu = new MainMenu(this);
 		add(mainMenu);
 	}
-
+	public void addWeaponSelect() {
+		weaponSelect = new WeaponSelect(this);
+		add(weaponSelect);
+	}
 	/**
 	 * removes main menu
 	 */
@@ -40,14 +44,20 @@ public class BroSmash extends Game {
 		revalidate();
 		repaint(); // force java to repaint it
 	}
-
+	public void removeWeaponSelect() {
+		weaponSelect.setVisible(false);
+		remove(weaponSelect);
+		revalidate();
+		repaint();
+	}
 	/**
 	 * removes main menu and creates actual fighting game
 	 */
 	public void startGame() {
 		removeMainMenu();
-		createGame();
+		addWeaponSelect();
 	}
+
 
 	/**
 	 * starts up the game

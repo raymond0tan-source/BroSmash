@@ -65,6 +65,7 @@ public class MainMenu extends JPanel implements ActionListener {
 			// change background depending on which button it is
 			if (button == start) {
 				curBackground.setIcon(startBackground);
+				
 			} else if (button == tutorial) {
 				curBackground.setIcon(tutorialBackground);
 			} else if (button == exit) {
@@ -241,7 +242,7 @@ public class MainMenu extends JPanel implements ActionListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == start) {
-//			game.startPlaying();
+			game.startGame();
 		} else if (e.getSource() == tutorial) {
 			ImageIcon icon = new ImageIcon("Instructions.png");
 
