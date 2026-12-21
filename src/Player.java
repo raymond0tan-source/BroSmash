@@ -2,6 +2,9 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
+	public static final int DECELERATION = 5;
+	public static final int DASH_STRENGTH = 50;
+
 	// player direction
 	private enum Direction {
 		LEFT, RIGHT, UP, DOWN, STILL
@@ -9,9 +12,7 @@ public class Player extends GameObject {
 
 	// change in speed
 	private double changeX;
-	private double changeY = 1;
-
-	private static final int JUMP_STRENGTH = 25;
+	private double changeY;
 
 	// reference to the game
 	private BroSmash game;
@@ -35,12 +36,30 @@ public class Player extends GameObject {
 	public void act() {
 		setX((int) (getX() + changeX));
 		setY((int) (getY() + changeY));
-		changeY += 1;
+		changeY += DECELERATION;
+		if (changeX > 0) {
+			changeX = Math.max(0, changeX - DECELERATION);
+		} else if (changeX < 0) {
+			changeX = Math.min(0, changeX + DECELERATION);
+		}
 
 	}
 
-	public void jump() {
-		changeY = -JUMP_STRENGTH;
+	// Change movement directions in the air
+	public void dashUp() {
+		changeY = changeY * .25 - DASH_STRENGTH;
+	}
+
+	public void dashDown() {
+		changeY = changeY * .25 + DASH_STRENGTH;
+	}
+
+	public void dashRight() {
+		changeX = changeX * .25 + DASH_STRENGTH;
+	}
+
+	public void dashLeft() {
+		changeX = changeX * .25 - DASH_STRENGTH;
 	}
 
 }

@@ -11,9 +11,6 @@ import java.awt.Toolkit;
 public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
-	// constants for logic
-	public static final double GRAVITY = 1.5; // acceleration of gravity
-
 	// constants for game loop
 	private static final int DELAY_TIME = 40; // delay in ms
 	private static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
@@ -26,6 +23,10 @@ public class BroSmash extends Game {
 	// fields for the main menu
 	private MainMenu mainMenu;
 	private WeaponSelect weaponSelect;
+
+	// players
+	Player p1;
+	Player p2;
 
 	/**
 	 * Adds main menu
@@ -49,7 +50,7 @@ public class BroSmash extends Game {
 		revalidate();
 		repaint();
 	}
-	
+
 	/**
 	 * removes weapon select
 	 */
@@ -76,8 +77,8 @@ public class BroSmash extends Game {
 		createGame();
 	}
 
-	/**,.
-	 * starts up the game
+	/**
+	 * ,. starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -103,8 +104,26 @@ public class BroSmash extends Game {
 	 * sets all game objects needed to play
 	 */
 	public void createGame() {
-		Player p1 = new Player(this, 100, 100);
+		p1 = new Player(this, 100, 100);
+		p2 = new Player(this, getHeight() - 100, getWidth() - 100);
+
+		add(p2);
 		add(p1);
+	}
+
+	/**
+	 * checks and moves player
+	 */
+	public void p1Movement() {
+		if (WKeyPressed()) {
+			p1.dashUp();
+		} else if (SKeyPressed()) {
+			p1.dashDown();
+		} else if (DKeyPressed()) {
+			p1.dashRight();
+		} else if (AKeyPressed()) {
+			p1.dashLeft();
+		}
 	}
 
 	/**
@@ -112,7 +131,7 @@ public class BroSmash extends Game {
 	 */
 	@Override
 	public void act() {
-		// TODO Auto-generated method stub
+		p1Movement();
 
 	}
 }
