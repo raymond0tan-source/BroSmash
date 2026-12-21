@@ -65,6 +65,7 @@ public class MainMenu extends JPanel implements ActionListener {
 			// change background depending on which button it is
 			if (button == start) {
 				curBackground.setIcon(startBackground);
+				
 			} else if (button == tutorial) {
 				curBackground.setIcon(tutorialBackground);
 			} else if (button == exit) {
