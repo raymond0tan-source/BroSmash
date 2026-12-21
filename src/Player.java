@@ -9,7 +9,9 @@ public class Player extends GameObject {
 
 	// change in speed
 	private double changeX;
-	private double changeY;
+	private double changeY = 1;
+
+	private static final int JUMP_STRENGTH = 25;
 
 	// reference to the game
 	private BroSmash game;
@@ -33,7 +35,12 @@ public class Player extends GameObject {
 	public void act() {
 		setX((int) (getX() + changeX));
 		setY((int) (getY() + changeY));
+		changeY += 1;
 
+	}
+
+	public void jump() {
+		changeY = -JUMP_STRENGTH;
 	}
 
 }

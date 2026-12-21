@@ -1,3 +1,4 @@
+
 /*
 - Jimmy Makedon
 - 2026-11-02
@@ -24,8 +25,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * the weapon select screen, with 3 circular buttons on the left and 3 on the right
- * that grow when hovered over over a single default background and cannot be pressed yet.
+ * the weapon select screen, with 3 circular buttons on the left and 3 on the
+ * right that grow when hovered over over a single default background and cannot
+ * be pressed yet.
  */
 public class WeaponSelect extends JPanel implements ActionListener {
 	private static final double HOVER_GROWTH = 1.1; // buttons grow by 10% while the mouse is over them
@@ -43,10 +45,11 @@ public class WeaponSelect extends JPanel implements ActionListener {
 	private JButton right1;
 	private JButton right2;
 	private JButton right3;
+	private JButton play; // Jimmy this is the actual play button, make it look better later
 
 	/**
-	 * one listener shared by all of the buttons, it makes the button grow while
-	 * the mouse is over it
+	 * one listener shared by all of the buttons, it makes the button grow while the
+	 * mouse is over it
 	 */
 	private final MouseAdapter buttonHoverListener = new MouseAdapter() {
 		// how much the hovered button grew by, so it can shrink back by the same amount
@@ -141,12 +144,15 @@ public class WeaponSelect extends JPanel implements ActionListener {
 		right2 = makeButton("5", rightX, topY + verticalGap, diameter, buttonFont);
 		right3 = makeButton("6", rightX, topY + 2 * verticalGap, diameter, buttonFont);
 
+		play = makeButton("PLAY", width / 2 - diameter, topY + verticalGap, diameter * 2, buttonFont);
+
 		add(left1);
 		add(left2);
 		add(left3);
 		add(right1);
 		add(right2);
 		add(right3);
+		add(play);
 
 		// set default background, added last so it is drawn behind everything else
 		curBackground = new JLabel(defaultBackground);
@@ -185,7 +191,8 @@ public class WeaponSelect extends JPanel implements ActionListener {
 		button.setBounds(posX, posY, diameter, diameter);
 
 		// keep unpressable while still allowing hover growth
-		button.setEnabled(false);
+		// button.setEnabled(true);
+		button.addActionListener(this);
 		button.addMouseListener(buttonHoverListener);
 
 		button.setContentAreaFilled(false);
@@ -198,6 +205,9 @@ public class WeaponSelect extends JPanel implements ActionListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// buttons are disabled/unpressable for now
+		if (e.getSource() == play) {
+			game.startGame();
+		}
 	}
 
 	/**

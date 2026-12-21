@@ -12,7 +12,7 @@ public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
 	// constants for logic
-	public static final int GRAVITY = 3; // acceleration of gravity
+	public static final double GRAVITY = 1.5; // acceleration of gravity
 
 	// constants for game loop
 	private static final int DELAY_TIME = 40; // delay in ms
@@ -34,10 +34,12 @@ public class BroSmash extends Game {
 		mainMenu = new MainMenu(this);
 		add(mainMenu);
 	}
+
 	public void addWeaponSelect() {
 		weaponSelect = new WeaponSelect(this);
 		add(weaponSelect);
 	}
+
 	/**
 	 * removes main menu
 	 */
@@ -45,24 +47,36 @@ public class BroSmash extends Game {
 		mainMenu.setVisible(false);
 		remove(mainMenu);
 		revalidate();
-		repaint(); // force java to repaint it
+		repaint();
 	}
+	
+	/**
+	 * removes weapon select
+	 */
 	public void removeWeaponSelect() {
 		weaponSelect.setVisible(false);
 		remove(weaponSelect);
 		revalidate();
 		repaint();
 	}
+
 	/**
-	 * removes main menu and creates actual fighting game
+	 * removes main menu and creates weapon select
 	 */
-	public void startGame() {
+	public void startWeaponSelect() {
 		removeMainMenu();
 		addWeaponSelect();
 	}
 
-
 	/**
+	 * removes weapon select and creates fighting screen
+	 */
+	public void startGame() {
+		removeWeaponSelect();
+		createGame();
+	}
+
+	/**,.
 	 * starts up the game
 	 */
 	public static void main(String[] args) {
@@ -83,15 +97,6 @@ public class BroSmash extends Game {
 		addMainMenu();
 	}
 
-	/**
-	 * runs every tick of delay
-	 */
-	@Override
-	public void act() {
-		// TODO Auto-generated method stub
-
-	}
-
 	// ------------------- Game Logic -------------------
 
 	/**
@@ -100,5 +105,14 @@ public class BroSmash extends Game {
 	public void createGame() {
 		Player p1 = new Player(this, 100, 100);
 		add(p1);
+	}
+
+	/**
+	 * runs every tick of delay
+	 */
+	@Override
+	public void act() {
+		// TODO Auto-generated method stub
+
 	}
 }

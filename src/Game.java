@@ -25,9 +25,9 @@ import javax.swing.Timer;
 /**
  * An abstract Game class which can be built into Pong.<br>
  * <br>
- * The default controls are for "Player 1" to move left and right with the 'Z'
- * and 'X' keys, and "Playr 2" to move left and right with the 'N' and 'M'
- * keys.<br>
+ * The default controls are for "Player 1" to move with the 'W', 'A', 'S' and
+ * 'D' keys and attack with the 'X', 'C' and 'V' keys, and "Player 2" to move
+ * with the arrow keys and attack with the 'I', 'O' and 'P' keys.<br>
  * <br>
  * Before the Game begins, the <code>setup</code> method is executed. This will
  * allow the programmer to add any objects to the game and set them up. When the
@@ -43,32 +43,109 @@ public abstract class Game extends JFrame {
 	private Timer _t;
 
 	/**
-	 * <code>true</code> if the 'Z' key is being held down
+	 * <code>true</code> if the 'W' key is being held down
+	 */
+	private boolean p1Up = false;
+
+	/**
+	 * <code>true</code> if the 'S' key is being held down.
+	 */
+	private boolean p1Down = false;
+
+	/**
+	 * <code>true</code> if the 'A' key is being held down
 	 */
 	private boolean p1Left = false;
 
 	/**
-	 * <code>true</code> if the 'X' key is being held down.
+	 * <code>true</code> if the 'D' key is being held down.
 	 */
 	private boolean p1Right = false;
 
 	/**
-	 * <code>true</code> if the 'N' key is being held down.
+	 * <code>true</code> if the 'X' key is being held down.
+	 */
+	private boolean p1AtkOne = false;
+
+	/**
+	 * <code>true</code> if the 'C' key is being held down.
+	 */
+	private boolean p1AtkTwo = false;
+
+	/**
+	 * <code>true</code> if the 'V' key is being held down.
+	 */
+	private boolean p1AtkThree = false;
+
+	/**
+	 * <code>true</code> if the 'Up Arrow' key is being held down
+	 */
+	private boolean p2Up = false;
+
+	/**
+	 * <code>true</code> if the 'Down Arrow' key is being held down.
+	 */
+	private boolean p2Down = false;
+
+	/**
+	 * <code>true</code> if the 'Left Arrow' key is being held down
 	 */
 	private boolean p2Left = false;
 
 	/**
-	 * <code>true</code> if the 'M' key is being held down.
+	 * <code>true</code> if the 'Right Arrow' key is being held down.
 	 */
 	private boolean p2Right = false;
 
 	/**
-	 * Returns <code>true</code> if the 'Z' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'Z' key is being pressed down
+	 * <code>true</code> if the 'I' key is being held down.
 	 */
-	public boolean ZKeyPressed() {
+	private boolean p2AtkOne = false;
+
+	/**
+	 * <code>true</code> if the 'O' key is being held down.
+	 */
+	private boolean p2AtkTwo = false;
+
+	/**
+	 * <code>true</code> if the 'P' key is being held down.
+	 */
+	private boolean p2AtkThree = false;
+
+	/**
+	 * Returns <code>true</code> if the 'W' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'W' key is being pressed down
+	 */
+	public boolean WKeyPressed() {
+		return p1Up;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'S' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'S' key is being pressed down
+	 */
+	public boolean SKeyPressed() {
+		return p1Down;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'A' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'A' key is being pressed down
+	 */
+	public boolean AKeyPressed() {
 		return p1Left;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'D' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'D' key is being pressed down
+	 */
+	public boolean DKeyPressed() {
+		return p1Right;
 	}
 
 	/**
@@ -77,25 +154,88 @@ public abstract class Game extends JFrame {
 	 * @return <code>true</code> if the 'X' key is being pressed down
 	 */
 	public boolean XKeyPressed() {
-		return p1Right;
+		return p1AtkOne;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'N' key is being pressed down
+	 * Returns <code>true</code> if the 'C' key is being pressed down
 	 * 
-	 * @return <code>true</code> if the 'N' key is being pressed down
+	 * @return <code>true</code> if the 'C' key is being pressed down
 	 */
-	public boolean NKeyPressed() {
+	public boolean CKeyPressed() {
+		return p1AtkTwo;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'V' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'V' key is being pressed down
+	 */
+	public boolean VKeyPressed() {
+		return p1AtkThree;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'Up Arrow' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'Up Arrow' key is being pressed down
+	 */
+	public boolean UpKeyPressed() {
+		return p2Up;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'Down Arrow' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'Down Arrow' key is being pressed down
+	 */
+	public boolean DownKeyPressed() {
+		return p2Down;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'Left Arrow' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'Left Arrow' key is being pressed down
+	 */
+	public boolean LeftKeyPressed() {
 		return p2Left;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'M' key is being pressed down
+	 * Returns <code>true</code> if the 'Right Arrow' key is being pressed down
 	 * 
-	 * @return <code>true</code> if the 'M' key is being pressed down
+	 * @return <code>true</code> if the 'Right Arrow' key is being pressed down
 	 */
-	public boolean MKeyPressed() {
+	public boolean RightKeyPressed() {
 		return p2Right;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'I' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'I' key is being pressed down
+	 */
+	public boolean IKeyPressed() {
+		return p2AtkOne;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'O' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'O' key is being pressed down
+	 */
+	public boolean OKeyPressed() {
+		return p2AtkTwo;
+	}
+
+	/**
+	 * Returns <code>true</code> if the 'P' key is being pressed down
+	 * 
+	 * @return <code>true</code> if the 'P' key is being pressed down
+	 */
+	public boolean PKeyPressed() {
+		return p2AtkThree;
 	}
 
 	/**
@@ -194,7 +334,7 @@ public abstract class Game extends JFrame {
 		setSize(400, 400);
 		getContentPane().setBackground(Color.BLACK);
 		getContentPane().setLayout(null);
-		setTitle("Pong");
+		setTitle("BroSmash");
 
 		// Add window listener.
 		addWindowListener(new WindowAdapter() {
@@ -216,41 +356,68 @@ public abstract class Game extends JFrame {
 			}
 
 			public void keyPressed(KeyEvent e) {
-				char pressed = Character.toUpperCase(e.getKeyChar());
-				switch (pressed) {
-				case 'Z':
-					p1Left = true;
-					break;
-				case 'X':
-					p1Right = true;
-					break;
-				case 'N':
-					p2Left = true;
-					break;
-				case 'M':
-					p2Right = true;
-					break;
-				}
+				setKey(e.getKeyCode(), true);
 			}
 
 			public void keyReleased(KeyEvent e) {
-				char released = Character.toUpperCase(e.getKeyChar());
-				switch (released) {
-				case 'Z':
-					p1Left = false;
-					break;
-				case 'X':
-					p1Right = false;
-					break;
-				case 'N':
-					p2Left = false;
-					break;
-				case 'M':
-					p2Right = false;
-					break;
-				}
+				setKey(e.getKeyCode(), false);
 			}
 		});
+	}
+
+	/**
+	 * Records whether a control key is being held down
+	 * 
+	 * @param code the key code of the key that was pressed or released
+	 * @param held <code>true</code> if pressed, <code>false</code> if released
+	 */
+	private void setKey(int code, boolean held) {
+		switch (code) {
+		// Player 1
+		case KeyEvent.VK_W:
+			p1Up = held;
+			break;
+		case KeyEvent.VK_S:
+			p1Down = held;
+			break;
+		case KeyEvent.VK_A:
+			p1Left = held;
+			break;
+		case KeyEvent.VK_D:
+			p1Right = held;
+			break;
+		case KeyEvent.VK_X:
+			p1AtkOne = held;
+			break;
+		case KeyEvent.VK_C:
+			p1AtkTwo = held;
+			break;
+		case KeyEvent.VK_V:
+			p1AtkThree = held;
+			break;
+		// Player 2
+		case KeyEvent.VK_UP:
+			p2Up = held;
+			break;
+		case KeyEvent.VK_DOWN:
+			p2Down = held;
+			break;
+		case KeyEvent.VK_LEFT:
+			p2Left = held;
+			break;
+		case KeyEvent.VK_RIGHT:
+			p2Right = held;
+			break;
+		case KeyEvent.VK_I:
+			p2AtkOne = held;
+			break;
+		case KeyEvent.VK_O:
+			p2AtkTwo = held;
+			break;
+		case KeyEvent.VK_P:
+			p2AtkThree = held;
+			break;
+		}
 	}
 
 	/**
@@ -324,7 +491,7 @@ public abstract class Game extends JFrame {
 				public void actionPerformed(ActionEvent e) {
 					_WinDialog.this.setVisible(false);
 					System.exit(0);
-					}
+				}
 			});
 		}
 	}
