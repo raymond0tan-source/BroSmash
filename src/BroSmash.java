@@ -23,6 +23,8 @@ public class BroSmash extends Game {
 	// fields for the main menu
 	private MainMenu mainMenu;
 	private WeaponSelect weaponSelect;
+	
+	private boolean gameRunning;
 
 	// players
 	Player p1;
@@ -109,21 +111,31 @@ public class BroSmash extends Game {
 
 		add(p2);
 		add(p1);
+		gameRunning = true;
 	}
 
 	/**
 	 * checks and moves player
 	 */
 	public void p1Movement() {
-		if (WKeyPressed()) {
-			p1.dashUp();
-		} else if (SKeyPressed()) {
-			p1.dashDown();
-		} else if (DKeyPressed()) {
-			p1.dashRight();
-		} else if (AKeyPressed()) {
-			p1.dashLeft();
+		// movement set if airborne
+		if (p1.getAirborne()) {
+			p1.airborneDeleceration();
+			
+			if (WKeyPressed()) {
+				p1.dashUp();
+			} else if (SKeyPressed()) {
+				p1.dashDown();
+			} else if (DKeyPressed()) {
+				p1.dashRight();
+			} else if (AKeyPressed()) {
+				p1.dashLeft();
+			}
+			
+		} else {
+			
 		}
+
 	}
 
 	/**
@@ -131,7 +143,12 @@ public class BroSmash extends Game {
 	 */
 	@Override
 	public void act() {
+		//don't run act if game hasn't started yeet
+		if(!gameRunning) {
+			return;
+		}
 		p1Movement();
+		
 
 	}
 }

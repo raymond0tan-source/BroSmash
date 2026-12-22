@@ -2,10 +2,10 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	public static final int DECELERATION = 5;
-	public static final int DASH_STRENGTH = 50;
+	public static final int DECELERATION = 25;
+	public static final int DASH_STRENGTH = 100;
 
-	// player direction
+	// player direction (might not need this later)
 	private enum Direction {
 		LEFT, RIGHT, UP, DOWN, STILL
 	}
@@ -16,6 +16,8 @@ public class Player extends GameObject {
 
 	// reference to the game
 	private BroSmash game;
+
+	private boolean airborne = true;
 
 	/**
 	 * creates player (centered) at (posX,posY)
@@ -36,12 +38,6 @@ public class Player extends GameObject {
 	public void act() {
 		setX((int) (getX() + changeX));
 		setY((int) (getY() + changeY));
-		changeY += DECELERATION;
-		if (changeX > 0) {
-			changeX = Math.max(0, changeX - DECELERATION);
-		} else if (changeX < 0) {
-			changeX = Math.min(0, changeX + DECELERATION);
-		}
 
 	}
 
@@ -60,6 +56,25 @@ public class Player extends GameObject {
 
 	public void dashLeft() {
 		changeX = changeX * .25 - DASH_STRENGTH;
+	}
+
+	/**
+	 * @return airBorn
+	 */
+	public boolean getAirborne() {
+		return airborne;
+	}
+
+	/**
+	 * Change character speed based on airborne deceleration
+	 */
+	public void airborneDeleceration() {
+		//changeY += DECELERATION;
+		if (changeX > 0) {
+			changeX = Math.max(0, changeX - DECELERATION);
+		} else if (changeX < 0) {
+			changeX = Math.min(0, changeX + DECELERATION);
+		}
 	}
 
 }
