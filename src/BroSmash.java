@@ -1,7 +1,7 @@
 /*
- * Raymond Tan
- * 2026-12-18
- * Driver Class
+- Raymond Tan
+- 2026-12-18
+- Driver Class
  */
 
 import java.awt.Color;
@@ -28,7 +28,7 @@ public class BroSmash extends Game {
 	private WeaponSelect weaponSelect;
 
 	/**
-	 * Adds main menu
+- Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);
@@ -41,7 +41,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes main menu
+- removes main menu
 	 */
 	public void removeMainMenu() {
 		mainMenu.setVisible(false);
@@ -51,7 +51,7 @@ public class BroSmash extends Game {
 	}
 	
 	/**
-	 * removes weapon select
+- removes weapon select
 	 */
 	public void removeWeaponSelect() {
 		weaponSelect.setVisible(false);
@@ -61,7 +61,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes main menu and creates weapon select
+- removes main menu and creates weapon select
 	 */
 	public void startWeaponSelect() {
 		removeMainMenu();
@@ -69,15 +69,16 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes weapon select and creates fighting screen
+- removes weapon select and creates fighting screen
 	 */
 	public void startGame() {
 		removeWeaponSelect();
 		createGame();
+		super.startGame();
 	}
 
 	/**,.
-	 * starts up the game
+- starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -88,7 +89,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * runs when game is created
+- runs when game is created
 	 */
 	@Override
 	public void setup() {
@@ -100,15 +101,21 @@ public class BroSmash extends Game {
 	// ------------------- Game Logic -------------------
 
 	/**
-	 * sets all game objects needed to play
+- sets all game objects needed to play
 	 */
-	public void createGame() {
-		Player p1 = new Player(this, 100, 100);
+	public void createGame() { 
+		//set up main platform
+		int fieldW = getFieldWidth();
+		int fieldH = getFieldHeight();
+		Platform platform = new Platform(fieldW / 4, (int) (fieldH * 0.7), fieldW / 2, 25);
+		add(platform);
+
+		Player p1 = new Player(this, fieldW / 2, 100, platform);
 		add(p1);
 	}
 
 	/**
-	 * runs every tick of delay
+- runs every tick of delay
 	 */
 	@Override
 	public void act() {
