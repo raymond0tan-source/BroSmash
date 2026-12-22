@@ -2,16 +2,29 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
+<<<<<<< HEAD
 	private static final double SPEED = 7;
 	private static final double GRAVITY = 1.2;
 	private static final double JUMP = 18;
 	
 	// player direction
+=======
+	public static final int DECELERATION = 25;
+	public static final int DASH_STRENGTH = 100;
+
+	// player direction (might not need this later)
+>>>>>>> branch 'main' of https://github.com/raymond0tan-source/BroSmash
 	private enum Direction {
 		LEFT, RIGHT, UP, DOWN, STILL
 	}
 
+<<<<<<< HEAD
 	private static final int JUMP_STRENGTH = 25;
+=======
+	// change in speed
+	private double changeX;
+	private double changeY;
+>>>>>>> branch 'main' of https://github.com/raymond0tan-source/BroSmash
 
 	// reference to the game and platform
 	private BroSmash game;
@@ -20,6 +33,8 @@ public class Player extends GameObject {
 	private double changeX;
 	private double changeY;
 	private boolean canJump = false;
+
+	private boolean airborne = true;
 
 	/**
 - creates player (centered) at (posX,posY)
@@ -39,6 +54,7 @@ public class Player extends GameObject {
 
 	@Override
 	public void act() {
+<<<<<<< HEAD
 		changeX = 0;
 		if (game.AKeyPressed()) { //move left
 			changeX = -SPEED;
@@ -70,11 +86,47 @@ public class Player extends GameObject {
 		setY(nextY);
 		//accelerate downward if going off platform next tick
 		changeY += GRAVITY;
+=======
+		setX((int) (getX() + changeX));
+		setY((int) (getY() + changeY));
+>>>>>>> branch 'main' of https://github.com/raymond0tan-source/BroSmash
 
 	}
 
-	public void jump() {
-		changeY = -JUMP_STRENGTH;
+	// Change movement directions in the air
+	public void dashUp() {
+		changeY = changeY * .25 - DASH_STRENGTH;
+	}
+
+	public void dashDown() {
+		changeY = changeY * .25 + DASH_STRENGTH;
+	}
+
+	public void dashRight() {
+		changeX = changeX * .25 + DASH_STRENGTH;
+	}
+
+	public void dashLeft() {
+		changeX = changeX * .25 - DASH_STRENGTH;
+	}
+
+	/**
+	 * @return airBorn
+	 */
+	public boolean getAirborne() {
+		return airborne;
+	}
+
+	/**
+	 * Change character speed based on airborne deceleration
+	 */
+	public void airborneDeleceration() {
+		//changeY += DECELERATION;
+		if (changeX > 0) {
+			changeX = Math.max(0, changeX - DECELERATION);
+		} else if (changeX < 0) {
+			changeX = Math.min(0, changeX + DECELERATION);
+		}
 	}
 
 }
