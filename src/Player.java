@@ -8,7 +8,7 @@ public class Player extends GameObject {
 
 	// dash counter in the air
 	private static final int MAX_DASHES = 3;
-	private int currentDashes = MAX_DASHES;
+	private int dashesRemaining = MAX_DASHES;
 
 	// player direction (might not need this later)
 	private enum Direction {
@@ -23,9 +23,6 @@ public class Player extends GameObject {
 	private double changeX;
 	private double changeY;
 
-	private boolean canJump = false;
-	private int jumpsRemaining;
-	private boolean jumpKeyHeld = false;
 	private boolean airborne = false;
 
 	/**
@@ -234,7 +231,7 @@ public class Player extends GameObject {
 
 				nextY = platTop - getHeight();
 				changeY = 0;
-				jumpsRemaining = MAX_DASHES;
+				dashesRemaining = MAX_DASHES;
 				onPlatformThisTick = true;
 
 			} else if (overlapXNext && overlapYNext) {
