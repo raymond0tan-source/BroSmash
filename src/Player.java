@@ -2,8 +2,8 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	private static final int DECELERATION = 3;
-	private static final int DASH_STRENGTH = 30;
+	private static final int DECELERATION = 2;
+	private static final int DASH_STRENGTH = 20;
 	private static final double SPEED = DASH_STRENGTH / 2;
 
 	// dash counter in the air
@@ -23,7 +23,7 @@ public class Player extends GameObject {
 	private double changeX;
 	private double changeY;
 
-	private boolean airborne = false;
+	private boolean airborne = true;
 
 	/**
 	 * - - creates player (centered) at (posX,posY) with player number (1 or 2)

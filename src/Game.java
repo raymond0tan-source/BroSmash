@@ -180,7 +180,7 @@ public abstract class Game extends JFrame {
 	 * 
 	 * @return <code>true</code> if the 'Up Arrow' key is being pressed down
 	 */
-	public boolean UpKeyPressed() {
+	public boolean upKeyPressed() {
 		return p2Up;
 	}
 
@@ -189,7 +189,7 @@ public abstract class Game extends JFrame {
 	 * 
 	 * @return <code>true</code> if the 'Down Arrow' key is being pressed down
 	 */
-	public boolean DownKeyPressed() {
+	public boolean downKeyPressed() {
 		return p2Down;
 	}
 
@@ -198,7 +198,7 @@ public abstract class Game extends JFrame {
 	 * 
 	 * @return <code>true</code> if the 'Left Arrow' key is being pressed down
 	 */
-	public boolean LeftKeyPressed() {
+	public boolean leftKeyPressed() {
 		return p2Left;
 	}
 
@@ -207,7 +207,7 @@ public abstract class Game extends JFrame {
 	 * 
 	 * @return <code>true</code> if the 'Right Arrow' key is being pressed down
 	 */
-	public boolean RightKeyPressed() {
+	public boolean rightKeyPressed() {
 		return p2Right;
 	}
 

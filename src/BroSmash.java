@@ -15,7 +15,7 @@ public class BroSmash extends Game {
 	public static final double GRAVITY = 1.5; // acceleration of gravity
 
 	// constants for game loop
-	private static final int DELAY_TIME = 40; // delay in ms
+	private static final int DELAY_TIME = 20; // delay in ms
 	private static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
 
 	// constants for the window, the game fills the whole screen
@@ -122,7 +122,7 @@ public class BroSmash extends Game {
 		int p2SpawnY = platform.getY() - 100;
 
 		p1 = new Player(this, getFieldWidth() / 2, 100, platform, Color.RED);
-		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, Color.BLUE);
+		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, Color.CYAN);
 
 		add(p2);
 		add(p1);
@@ -172,6 +172,50 @@ public class BroSmash extends Game {
 		}
 
 	}
+	
+	/**
+	 * - checks and moves player two
+	 */
+	public void p2Movement() {
+
+		// movement set if airborne
+		if (p2.getAirborne()) {
+			p2.airborneDeleceration();
+			if (upKeyPressed()) {
+				p2.dashUp();
+			} else if (downKeyPressed()) {
+				p2.dashDown();
+			} else if (rightKeyPressed()) {
+				p2.dashRight();
+			} else if (leftKeyPressed()) {
+				p2.dashLeft();
+			}
+		}
+		// movement set if grounded
+		else {
+			if (upKeyPressed()) {
+				p2.dashUp();
+			} else if (downKeyPressed()) {
+				// dodge or smth?
+			} else if (rightKeyPressed()) {
+				p2.runRight();
+			} else if (leftKeyPressed()) {
+				p2.runLeft();
+			}
+			// no key pressed
+			else {
+				p2.standStill();
+			}
+
+		}
+
+		p2.movePlayer();
+		// check if player is on a platform
+		if (p2.checkPlatform(platform)) {
+			p2.runPlatformLogic(platform);
+		}
+
+	}
 
 	/**
 	 * - runs every tick of delay
@@ -183,6 +227,7 @@ public class BroSmash extends Game {
 			return;
 		}
 		p1Movement();
+		p2Movement();
 
 	}
 }
