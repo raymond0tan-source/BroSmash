@@ -34,7 +34,7 @@ public class BroSmash extends Game {
 	Player p2;
 
 	/**
-- Adds main menu
+- - Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);
@@ -47,7 +47,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- removes main menu
+- - removes main menu
 	 */
 	public void removeMainMenu() {
 		mainMenu.setVisible(false);
@@ -57,7 +57,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- removes weapon select
+- - removes weapon select
 	 */
 	public void removeWeaponSelect() {
 		weaponSelect.setVisible(false);
@@ -67,7 +67,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- removes main menu and creates weapon select
+- - removes main menu and creates weapon select
 	 */
 	public void startWeaponSelect() {
 		removeMainMenu();
@@ -95,7 +95,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- runs when game is created
+- - runs when game is created
 	 */
 	@Override
 	public void setup() {
@@ -116,7 +116,14 @@ public class BroSmash extends Game {
 		Platform platform = new Platform(fieldW / 4, (int) (fieldH * 0.7), fieldW / 2, 25);
 		add(platform);
 
-		p1 = new Player(this, fieldW / 2, 100, platform);
+		int platRight = platform.getX() + platform.getWidth();
+		int p2SpawnX = platRight - (int) (getHeight() * .15 * .65);
+		int p2SpawnY = platform.getY() - 100;
+
+		p1 = new Player(this, fieldW / 2, 100, platform, 1);
+		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, 2);
+
+		add(p2);
 		add(p1);
 		gameRunning = true;
 	}
@@ -129,9 +136,7 @@ public class BroSmash extends Game {
 		if (p1.getAirborne()) {
 			p1.airborneDeleceration();
 
-			if (WKeyPressed()) {
-				p1.dashUp();
-			} else if (SKeyPressed()) {
+			if (SKeyPressed()) {
 				p1.dashDown();
 			} else if (DKeyPressed()) {
 				p1.dashRight();
