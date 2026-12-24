@@ -2,8 +2,8 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	public static final int DECELERATION = 25;
-	public static final int DASH_STRENGTH = 100;
+	public static final int DECELERATION = 5;
+	public static final int DASH_STRENGTH = 50;
 
 	// player direction (might not need this later)
 	private enum Direction {
@@ -69,7 +69,7 @@ public class Player extends GameObject {
 	 * Change character speed based on airborne deceleration
 	 */
 	public void airborneDeleceration() {
-		//changeY += DECELERATION;
+		changeY += DECELERATION;
 		if (changeX > 0) {
 			changeX = Math.max(0, changeX - DECELERATION);
 		} else if (changeX < 0) {
