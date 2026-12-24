@@ -4,26 +4,32 @@ public class Player extends GameObject {
 
 	public static final int DECELERATION = 5;
 	public static final int DASH_STRENGTH = 50;
+	private static final double SPEED = 7;
+	private static final double GRAVITY = 1.2;
+	private static final double JUMP = 18;
 
 	// player direction (might not need this later)
 	private enum Direction {
 		LEFT, RIGHT, UP, DOWN, STILL
 	}
 
+	private static final int JUMP_STRENGTH = 25;
+	// reference to the game and platform
+	private BroSmash game;
+	private Platform platform;
 	// change in speed
 	private double changeX;
 	private double changeY;
-
-	// reference to the game
-	private BroSmash game;
+	private boolean canJump = false;
 
 	private boolean airborne = true;
 
 	/**
-	 * creates player (centered) at (posX,posY)
+	 * - creates player (centered) at (posX,posY)
 	 */
-	public Player(BroSmash game, int posX, int posY) {
+	public Player(BroSmash game, int posX, int posY, Platform platform) {
 		this.game = game;
+		this.platform = platform;
 		int height = (int) (game.getHeight() * .15); // height is 15% of screen height
 		int width = (int) (height * .65); // width is 65% of height
 		setSize(width, height);
@@ -36,8 +42,41 @@ public class Player extends GameObject {
 
 	@Override
 	public void act() {
-		setX((int) (getX() + changeX));
-		setY((int) (getY() + changeY));
+		changeX = 0;
+		if (game.AKeyPressed()) { // move left
+			changeX = -SPEED;
+		}
+		if (game.DKeyPressed()) { // move right
+			changeX = SPEED;
+		}
+		if (game.WKeyPressed() && canJump == true) {
+			changeY = -JUMP;
+			canJump = false; // cannot double jump
+		}
+
+		// update position and add gravity
+		int prevBottom = getY() + getHeight();
+		int nextX = (int) (getX() + changeX);
+		int nextY = (int) (getY() + changeY);
+
+		canJump = false;
+		if (platform != null && changeY >= 0) { // check for platform if moving downward and platform exists
+			// check if the player touches the platform horizontally or vertically
+			boolean hitX = nextX + getWidth() > platform.getX() && nextX < platform.getX() + platform.getWidth();
+			boolean hitTop = prevBottom <= platform.getY() + 5 && (nextY + getHeight()) >= platform.getY();
+			if (hitX == true && hitTop == true) {
+				nextY = platform.getY() - getHeight(); // stay on the platform
+				changeY = 0;
+				canJump = true;// enable jumping
+			}
+		}
+
+		setX(nextX);
+		setY(nextY);
+		// accelerate downward if going off platform next tick
+		changeY += GRAVITY;
+//		setX((int) (getX() + changeX));
+//		setY((int) (getY() + changeY));
 
 	}
 

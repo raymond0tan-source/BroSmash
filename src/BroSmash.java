@@ -1,7 +1,7 @@
 /*
- * Raymond Tan
- * 2026-12-18
- * Driver Class
+- Raymond Tan
+- 2026-12-18
+- Driver Class
  */
 
 import java.awt.Color;
@@ -23,7 +23,7 @@ public class BroSmash extends Game {
 	// fields for the main menu
 	private MainMenu mainMenu;
 	private WeaponSelect weaponSelect;
-	
+
 	private boolean gameRunning;
 
 	// players
@@ -31,7 +31,7 @@ public class BroSmash extends Game {
 	Player p2;
 
 	/**
-	 * Adds main menu
+	 * - Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);
@@ -44,7 +44,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes main menu
+	 * - removes main menu
 	 */
 	public void removeMainMenu() {
 		mainMenu.setVisible(false);
@@ -54,7 +54,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes weapon select
+	 * - removes weapon select
 	 */
 	public void removeWeaponSelect() {
 		weaponSelect.setVisible(false);
@@ -64,7 +64,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes main menu and creates weapon select
+	 * - removes main menu and creates weapon select
 	 */
 	public void startWeaponSelect() {
 		removeMainMenu();
@@ -77,10 +77,11 @@ public class BroSmash extends Game {
 	public void startGame() {
 		removeWeaponSelect();
 		createGame();
+		super.startGame();
 	}
 
 	/**
-	 * ,. starts up the game
+	 * starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -91,7 +92,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * runs when game is created
+	 * - runs when game is created
 	 */
 	@Override
 	public void setup() {
@@ -106,8 +107,12 @@ public class BroSmash extends Game {
 	 * sets all game objects needed to play
 	 */
 	public void createGame() {
-		p1 = new Player(this, 100, 100);
-		p2 = new Player(this, getHeight() - 100, getWidth() - 100);
+		int fieldW = getFieldWidth();
+		int fieldH = getFieldHeight();
+		Platform platform = new Platform(fieldW / 4, (int) (fieldH * 0.7), fieldW / 2, 25);
+		add(platform);
+		p1 = new Player(this, 100, 100, platform);
+		p2 = new Player(this, getHeight() - 100, getWidth() - 100, platform);
 
 		add(p2);
 		add(p1);
@@ -121,7 +126,7 @@ public class BroSmash extends Game {
 		// movement set if airborne
 		if (p1.getAirborne()) {
 			p1.airborneDeleceration();
-			
+
 			if (WKeyPressed()) {
 				p1.dashUp();
 			} else if (SKeyPressed()) {
@@ -131,9 +136,9 @@ public class BroSmash extends Game {
 			} else if (AKeyPressed()) {
 				p1.dashLeft();
 			}
-			
+
 		} else {
-			
+
 		}
 
 	}
@@ -143,12 +148,11 @@ public class BroSmash extends Game {
 	 */
 	@Override
 	public void act() {
-		//don't run act if game hasn't started yeet
-		if(!gameRunning) {
+		// don't run act if game hasn't started yeet
+		if (!gameRunning) {
 			return;
 		}
 		p1Movement();
-		
 
 	}
 }
