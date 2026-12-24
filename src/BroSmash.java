@@ -33,8 +33,11 @@ public class BroSmash extends Game {
 	Player p1;
 	Player p2;
 
+	// platform
+	Platform platform;
+
 	/**
-- - Adds main menu
+	 * - - Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);
@@ -47,7 +50,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- - removes main menu
+	 * - - removes main menu
 	 */
 	public void removeMainMenu() {
 		mainMenu.setVisible(false);
@@ -57,7 +60,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- - removes weapon select
+	 * - - removes weapon select
 	 */
 	public void removeWeaponSelect() {
 		weaponSelect.setVisible(false);
@@ -67,7 +70,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- - removes main menu and creates weapon select
+	 * - - removes main menu and creates weapon select
 	 */
 	public void startWeaponSelect() {
 		removeMainMenu();
@@ -75,7 +78,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- removes weapon select and creates fighting screen
+	 * - removes weapon select and creates fighting screen
 	 */
 	public void startGame() {
 		removeWeaponSelect();
@@ -84,7 +87,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- starts up the game
+	 * - starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -95,7 +98,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- - runs when game is created
+	 * - - runs when game is created
 	 */
 	@Override
 	public void setup() {
@@ -107,21 +110,19 @@ public class BroSmash extends Game {
 	// ------------------- Game Logic -------------------
 
 	/**
-- sets all game objects needed to play
+	 * - sets all game objects needed to play
 	 */
 	public void createGame() {
 		// set up main platform
-		int fieldW = getFieldWidth();
-		int fieldH = getFieldHeight();
-		Platform platform = new Platform(fieldW / 4, (int) (fieldH * 0.7), fieldW / 2, 25);
+		platform = new Platform(getFieldWidth() / 4, (int) (getFieldHeight() * 0.7), getFieldWidth() / 2, 25);
 		add(platform);
 
 		int platRight = platform.getX() + platform.getWidth();
 		int p2SpawnX = platRight - (int) (getHeight() * .15 * .65);
 		int p2SpawnY = platform.getY() - 100;
 
-		p1 = new Player(this, fieldW / 2, 100, platform, 1);
-		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, 2);
+		p1 = new Player(this, getFieldWidth() / 2, 100, platform, Color.RED);
+		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, Color.BLUE);
 
 		add(p2);
 		add(p1);
@@ -129,29 +130,51 @@ public class BroSmash extends Game {
 	}
 
 	/**
-- checks and moves player
+	 * - checks and moves player one
 	 */
 	public void p1Movement() {
+
 		// movement set if airborne
 		if (p1.getAirborne()) {
 			p1.airborneDeleceration();
-
-			if (SKeyPressed()) {
+			if (WKeyPressed()) {
+				p1.dashUp();
+			} else if (SKeyPressed()) {
 				p1.dashDown();
 			} else if (DKeyPressed()) {
 				p1.dashRight();
 			} else if (AKeyPressed()) {
 				p1.dashLeft();
 			}
+		}
+		// movement set if grounded
+		else {
+			if (WKeyPressed()) {
+				p1.dashUp();
+			} else if (SKeyPressed()) {
+				// dodge or smth?
+			} else if (DKeyPressed()) {
+				p1.runRight();
+			} else if (AKeyPressed()) {
+				p1.runLeft();
+			}
+			// no key pressed
+			else {
+				p1.standStill();
+			}
 
-		} else {
+		}
 
+		p1.movePlayer();
+		// check if player is on a platform
+		if (p1.checkPlatform(platform)) {
+			p1.runPlatformLogic(platform);
 		}
 
 	}
 
 	/**
-- runs every tick of delay
+	 * - runs every tick of delay
 	 */
 	@Override
 	public void act() {

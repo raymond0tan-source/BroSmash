@@ -10,10 +10,11 @@ public class Platform extends GameObject {
 		setColor(Color.GRAY);
 	}
 	
-	public void paint(Graphics g) {
-		g.setColor(c);
-		g.fillRect(0,0, getWidth(), getHeight());
-	}
+//	public void paint(Graphics g) {
+//		g.setColor(c);
+//		g.fillRect(0,0, getWidth(), getHeight());
+//	}
+	
  	@Override
 	public void act() {
 		// TODO Auto-generated method stub
