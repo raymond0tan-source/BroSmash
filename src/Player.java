@@ -2,8 +2,9 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	private static final int DECELERATION = 2;
+	
 	private static final int DASH_STRENGTH = 20;
+	private static final int DECELERATION = DASH_STRENGTH/10;
 	private static final double SPEED = DASH_STRENGTH / 2;
 
 	// dash counter in the air
