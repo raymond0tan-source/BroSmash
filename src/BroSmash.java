@@ -11,6 +11,9 @@ import java.awt.Toolkit;
 public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
+	// constants for logic
+	public static final double GRAVITY = 1.5; // acceleration of gravity
+
 	// constants for game loop
 	private static final int DELAY_TIME = 40; // delay in ms
 	private static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
@@ -23,7 +26,7 @@ public class BroSmash extends Game {
 	// fields for the main menu
 	private MainMenu mainMenu;
 	private WeaponSelect weaponSelect;
-	
+
 	private boolean gameRunning;
 
 	// players
@@ -80,13 +83,8 @@ public class BroSmash extends Game {
 		super.startGame();
 	}
 
-<<<<<<< HEAD
-	/**,.
-- starts up the game
-=======
 	/**
-	 * ,. starts up the game
->>>>>>> branch 'main' of https://github.com/raymond0tan-source/BroSmash
+- starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -111,34 +109,26 @@ public class BroSmash extends Game {
 	/**
 - sets all game objects needed to play
 	 */
-<<<<<<< HEAD
-	public void createGame() { 
-		//set up main platform
+	public void createGame() {
+		// set up main platform
 		int fieldW = getFieldWidth();
 		int fieldH = getFieldHeight();
 		Platform platform = new Platform(fieldW / 4, (int) (fieldH * 0.7), fieldW / 2, 25);
 		add(platform);
 
-		Player p1 = new Player(this, fieldW / 2, 100, platform);
-=======
-	public void createGame() {
-		p1 = new Player(this, 100, 100);
-		p2 = new Player(this, getHeight() - 100, getWidth() - 100);
-
-		add(p2);
->>>>>>> branch 'main' of https://github.com/raymond0tan-source/BroSmash
+		p1 = new Player(this, fieldW / 2, 100, platform);
 		add(p1);
 		gameRunning = true;
 	}
 
 	/**
-	 * checks and moves player
+- checks and moves player
 	 */
 	public void p1Movement() {
 		// movement set if airborne
 		if (p1.getAirborne()) {
 			p1.airborneDeleceration();
-			
+
 			if (WKeyPressed()) {
 				p1.dashUp();
 			} else if (SKeyPressed()) {
@@ -148,9 +138,9 @@ public class BroSmash extends Game {
 			} else if (AKeyPressed()) {
 				p1.dashLeft();
 			}
-			
+
 		} else {
-			
+
 		}
 
 	}
@@ -160,12 +150,11 @@ public class BroSmash extends Game {
 	 */
 	@Override
 	public void act() {
-		//don't run act if game hasn't started yeet
-		if(!gameRunning) {
+		// don't run act if game hasn't started yet
+		if (!gameRunning) {
 			return;
 		}
 		p1Movement();
-		
 
 	}
 }
