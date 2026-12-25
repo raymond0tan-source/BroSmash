@@ -1,5 +1,5 @@
 /*
-- Raymond Tan
+- Raymond Tan & Jimmy Makedon
 - 2026-12-18
 - Driver Class
  */
@@ -37,7 +37,7 @@ public class BroSmash extends Game {
 	Platform platform;
 
 	/**
-	 * - - Adds main menu
+   Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);
@@ -50,7 +50,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - - removes main menu
+ removes main menu
 	 */
 	public void removeMainMenu() {
 		mainMenu.setVisible(false);
@@ -60,7 +60,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - - removes weapon select
+ removes weapon select
 	 */
 	public void removeWeaponSelect() {
 		weaponSelect.setVisible(false);
@@ -70,7 +70,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - - removes main menu and creates weapon select
+   removes main menu and creates weapon select
 	 */
 	public void startWeaponSelect() {
 		removeMainMenu();
@@ -78,7 +78,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - removes weapon select and creates fighting screen
+    removes weapon select and creates fighting screen
 	 */
 	public void startGame() {
 		removeWeaponSelect();
@@ -87,7 +87,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - starts up the game
+ starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -98,7 +98,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - - runs when game is created
+ runs when game is created
 	 */
 	@Override
 	public void setup() {
@@ -110,7 +110,7 @@ public class BroSmash extends Game {
 	// ------------------- Game Logic -------------------
 
 	/**
-	 * - sets all game objects needed to play
+   sets all game objects needed to play
 	 */
 	public void createGame() {
 		// set up main platform
@@ -118,10 +118,10 @@ public class BroSmash extends Game {
 		add(platform);
 
 		int platRight = platform.getX() + platform.getWidth();
-		int p2SpawnX = platRight - (int) (getHeight() * .15 * .65);
+		int p2SpawnX = platRight - (int) (getFieldHeight() * .10 * .65);
 		int p2SpawnY = platform.getY() - 100;
 
-		p1 = new Player(this, getFieldWidth() / 2, 100, platform, Color.RED);
+		p1 = new Player(this, getFieldWidth() / 2, 100, platform, Color.RED); //create players
 		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, Color.CYAN);
 
 		add(p2);
@@ -130,7 +130,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * - checks and moves player one
+   checks and moves player one
 	 */
 	public void p1Movement() {
 
@@ -150,7 +150,7 @@ public class BroSmash extends Game {
 		// movement set if grounded
 		else {
 			if (WKeyPressed()) {
-				p1.dashUp();
+				p1.jump();
 			} else if (SKeyPressed()) {
 				// dodge or smth?
 			} else if (DKeyPressed()) {
@@ -165,16 +165,15 @@ public class BroSmash extends Game {
 
 		}
 
-		p1.movePlayer();
-		// check if player is on a platform
-		if (p1.checkPlatform(platform)) {
-			p1.runPlatformLogic(platform);
+		if (platform.isTouchingPlayer(p1)) {
+			platform.PlayerCollision(p1);
 		}
+		p1.movePlayer();
 
 	}
-	
+
 	/**
-	 * - checks and moves player two
+  checks and moves player two
 	 */
 	public void p2Movement() {
 
@@ -194,7 +193,7 @@ public class BroSmash extends Game {
 		// movement set if grounded
 		else {
 			if (upKeyPressed()) {
-				p2.dashUp();
+				p2.jump();
 			} else if (downKeyPressed()) {
 				// dodge or smth?
 			} else if (rightKeyPressed()) {
@@ -209,16 +208,15 @@ public class BroSmash extends Game {
 
 		}
 
-		p2.movePlayer();
-		// check if player is on a platform
-		if (p2.checkPlatform(platform)) {
-			p2.runPlatformLogic(platform);
+		if (platform.isTouchingPlayer(p2)) {
+			platform.PlayerCollision(p2);
 		}
+		p2.movePlayer();
 
 	}
 
 	/**
-	 * - runs every tick of delay
+  runs every tick of delay
 	 */
 	@Override
 	public void act() {
