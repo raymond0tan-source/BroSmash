@@ -1,14 +1,23 @@
 import java.awt.Color;
+/*
+ * Raymond Tan
+ * 2026-12-24
+ * Player class
+ */
 
 public class Player extends GameObject {
 
-	private static final int DASH_STRENGTH = 20;
-	private static final int DECELERATION = DASH_STRENGTH / 10;
+	private static final double DASH_STRENGTH = 15;
+	private static final double DECELERATION = DASH_STRENGTH / 20;
 	private static final double SPEED = DASH_STRENGTH / 2;
 
 	// dash counter in the air
-	private static final int MAX_DASHES = 3;
+	private static final int MAX_DASHES = 5;
 	private int dashesRemaining = MAX_DASHES;
+
+	// dash cooldown
+	private static final int DASH_COOLDOWN = (int) (BroSmash.TICKS_PER_SECOND * .25); // .1 second dash cooldown
+	private int curDashCooldown;
 
 	// player direction (might not need this later)
 	private enum Direction {
@@ -24,8 +33,6 @@ public class Player extends GameObject {
 	private double changeY;
 
 	private boolean airborne = true;
-	
-	
 
 	/**
 	 * creates player (centered) at (posX,posY)
@@ -33,7 +40,7 @@ public class Player extends GameObject {
 	public Player(BroSmash game, int posX, int posY, Platform platform, Color color) {
 		this.game = game;
 		this.platform = platform;
-		int height = (int) (game.getFieldHeight() * .10); // height is 10% of field height
+		int height = (int) (game.getFieldHeight() * .05); // height is 5% of field height
 		int width = (int) (height * .65); // width is 65% of height
 		setSize(width, height);
 		setColor(color);
@@ -45,7 +52,6 @@ public class Player extends GameObject {
 
 	@Override
 	public void act() {
-		// Platform and movement logic are coordinated through BroSmash and Platform
 	}
 
 	// movement on the ground
@@ -61,21 +67,57 @@ public class Player extends GameObject {
 		changeX = 0;
 	}
 
-	// Change movement directions in the air
+	// dash cooldown
+	public void reduceDashCooldown() {
+		curDashCooldown--;
+	}
+
+	public int getCurDashCooldown() {
+		return curDashCooldown;
+	}
+
+	// dashes remaining
+	public void resetDashesRemaining() {
+		dashesRemaining = MAX_DASHES;
+	}
+
+	public int getDashesRemaining() {
+		return dashesRemaining;
+	}
+
+	// dash movement
 	public void dashUp() {
 		changeY = changeY * .25 - DASH_STRENGTH;
+		curDashCooldown = DASH_COOLDOWN;
+		dashesRemaining--;
 	}
 
 	public void dashDown() {
 		changeY = changeY * .25 + DASH_STRENGTH;
+		curDashCooldown = DASH_COOLDOWN;
+		dashesRemaining--;
 	}
 
 	public void dashRight() {
 		changeX = changeX * .25 + DASH_STRENGTH;
+		curDashCooldown = DASH_COOLDOWN;
+		dashesRemaining--;
 	}
 
 	public void dashLeft() {
 		changeX = changeX * .25 - DASH_STRENGTH;
+		curDashCooldown = DASH_COOLDOWN;
+		dashesRemaining--;
+	}
+
+	// air dash running (allows players to move in the air with no dashes, slower to
+	// punish players)
+	public void airborneRunRight() {
+		changeX = Math.max(changeX, SPEED / 2);
+	}
+
+	public void airborneRunLeft() {
+		changeX = Math.min(changeX, -SPEED / 2);
 	}
 
 	/**

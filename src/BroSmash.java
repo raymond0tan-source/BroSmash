@@ -11,12 +11,9 @@ import java.awt.Toolkit;
 public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
-	// constants for logic
-	public static final double GRAVITY = 1.5; // acceleration of gravity
-
 	// constants for game loop
-	private static final int DELAY_TIME = 20; // delay in ms
-	private static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
+	public static final int DELAY_TIME = 20; // delay in ms
+	public static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
 
 	// constants for the window, the game fills the whole screen
 	private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
@@ -133,18 +130,30 @@ public class BroSmash extends Game {
 	 * checks and moves player one
 	 */
 	public void p1Movement() {
+		p1.reduceDashCooldown();
 		// movement set if airborne
 		if (p1.getAirborne()) {
 			p1.airborneDeleceration();
-			if (WKeyPressed()) {
-				p1.dashUp();
-			} else if (SKeyPressed()) {
-				p1.dashDown();
-			} else if (DKeyPressed()) {
-				p1.dashRight();
-			} else if (AKeyPressed()) {
-				p1.dashLeft();
+			if (p1.getCurDashCooldown() <= 0 && p1.getDashesRemaining() > 0) {
+				if (WKeyPressed()) {
+					p1.dashUp();
+				} else if (SKeyPressed()) {
+					p1.dashDown();
+				} else if (DKeyPressed()) {
+					p1.dashRight();
+				} else if (AKeyPressed()) {
+					p1.dashLeft();
+				}
 			}
+			// still allow player to move if cannot dash
+			else {
+				if (DKeyPressed()) {
+					p1.airborneRunRight();
+				} else if (AKeyPressed()) {
+					p1.airborneRunLeft();
+				}
+			}
+
 		}
 		// movement set if grounded
 		else {
@@ -163,8 +172,9 @@ public class BroSmash extends Game {
 			}
 
 		}
-
+		// logic when touching platform
 		if (platform.isTouchingPlayer(p1)) {
+			p1.resetDashesRemaining();
 			platform.PlayerCollision(p1);
 		}
 		p1.movePlayer();
@@ -175,19 +185,30 @@ public class BroSmash extends Game {
 	 * checks and moves player two
 	 */
 	public void p2Movement() {
-
+		p2.reduceDashCooldown();
 		// movement set if airborne
 		if (p2.getAirborne()) {
 			p2.airborneDeleceration();
-			if (upKeyPressed()) {
-				p2.dashUp();
-			} else if (downKeyPressed()) {
-				p2.dashDown();
-			} else if (rightKeyPressed()) {
-				p2.dashRight();
-			} else if (leftKeyPressed()) {
-				p2.dashLeft();
+			if (p2.getCurDashCooldown() <= 0 && p2.getDashesRemaining() > 0) {
+				if (upKeyPressed()) {
+					p2.dashUp();
+				} else if (downKeyPressed()) {
+					p2.dashDown();
+				} else if (rightKeyPressed()) {
+					p2.dashRight();
+				} else if (leftKeyPressed()) {
+					p2.dashLeft();
+				}
 			}
+			// still allow player to move if cannot dash
+			else {
+				if (rightKeyPressed()) {
+					p2.airborneRunRight();
+				} else if (leftKeyPressed()) {
+					p2.airborneRunLeft();
+				}
+			}
+
 		}
 		// movement set if grounded
 		else {
@@ -206,8 +227,9 @@ public class BroSmash extends Game {
 			}
 
 		}
-
+		// logic when touching platform
 		if (platform.isTouchingPlayer(p2)) {
+			p2.resetDashesRemaining();
 			platform.PlayerCollision(p2);
 		}
 		p2.movePlayer();
