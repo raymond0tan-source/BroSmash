@@ -17,11 +17,11 @@ public class Platform extends GameObject {
 
 	@Override
 	public void act() {
-		
+
 	}
 
 	/**
-   checks if a player is touching or landing on this platform
+	 * checks if a player is touching or landing on this platform
 	 */
 	public boolean isTouchingPlayer(Player p) {
 		if (p == null) {
@@ -40,14 +40,17 @@ public class Platform extends GameObject {
 		boolean touchesVertically = nextY + p.getHeight() > platTop && nextY < platBottom;
 
 		if (touchesHorizontally && touchesVertically) {
+			p.setAirborne(false);
 			return true;
 		} else {
+			p.setAirborne(true);
 			return false;
 		}
 	}
 
 	/**
-   runs platform collision logic for a player (moves player up when landing on top)
+	 * runs platform collision logic for a player (moves player up when landing on
+	 * top)
 	 */
 	public void PlayerCollision(Player p) {
 		if (p == null) {
@@ -74,7 +77,6 @@ public class Platform extends GameObject {
 		if (p.getChangeY() >= 0 && overlapXNext && prevBottom <= platTop + 6 && nextY + p.getHeight() >= platTop) {
 			p.setY(platTop - p.getHeight());
 			p.setChangeY(0);
-			p.setAirborne(false);
 		} else if (overlapXNext && overlapYNext) {
 			if (p.getChangeY() < 0 && prevTop >= platBottom - 6) {
 				// hit underside of platform while moving up

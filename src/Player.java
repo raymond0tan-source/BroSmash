@@ -2,11 +2,9 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	private static final int DASH_STRENGTH = 10;
+	private static final int DASH_STRENGTH = 20;
 	private static final int DECELERATION = DASH_STRENGTH / 10;
 	private static final double SPEED = DASH_STRENGTH / 2;
-	private static final double GRAVITY = 1.2;
-	private static final double JUMP_SPEED = 18;
 
 	// dash counter in the air
 	private static final int MAX_DASHES = 3;
@@ -26,9 +24,11 @@ public class Player extends GameObject {
 	private double changeY;
 
 	private boolean airborne = true;
+	
+	
 
 	/**
-- - - creates player (centered) at (posX,posY)
+	 * creates player (centered) at (posX,posY)
 	 */
 	public Player(BroSmash game, int posX, int posY, Platform platform, Color color) {
 		this.game = game;
@@ -61,11 +61,6 @@ public class Player extends GameObject {
 		changeX = 0;
 	}
 
-	public void jump() {
-		changeY = -JUMP_SPEED;
-		airborne = true;
-	}
-
 	// Change movement directions in the air
 	public void dashUp() {
 		changeY = changeY * .25 - DASH_STRENGTH;
@@ -84,7 +79,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-- - @return airborne
+	 * @return airborne
 	 */
 	public boolean getAirborne() {
 		return airborne;
@@ -111,9 +106,11 @@ public class Player extends GameObject {
 	}
 
 	/**
-- - Change character speed based on airborne deceleration
+	 * Change character speed based on airborne deceleration
 	 */
 	public void airborneDeleceration() {
+		changeY += +DECELERATION; // gravity
+		// decelerate player to a standstill
 		if (changeX > 0) {
 			changeX = Math.max(0, changeX - DECELERATION);
 		} else if (changeX < 0) {
@@ -122,15 +119,11 @@ public class Player extends GameObject {
 	}
 
 	/**
-- - moves player and applies gravity
+	 * moves player
 	 */
 	public void movePlayer() {
 		setX(getX() + (int) changeX);
 		setY(getY() + (int) changeY);
-
-		// Assume airborne until platform logic confirms player is standing on top
-		airborne = true;
-		changeY += GRAVITY;
 	}
 
 }
