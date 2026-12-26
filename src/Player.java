@@ -16,7 +16,7 @@ public class Player extends GameObject {
 	private int dashesRemaining = MAX_DASHES;
 
 	// dash cooldown
-	private static final int DASH_COOLDOWN = (int) (BroSmash.TICKS_PER_SECOND * .25); // .1 second dash cooldown
+	private static final int DASH_COOLDOWN = (int) (BroSmash.TICKS_PER_SECOND * .25); // .25 second dash cooldown
 	private int curDashCooldown;
 
 	// player direction (might not need this later)
@@ -33,6 +33,9 @@ public class Player extends GameObject {
 	private double changeY;
 
 	private boolean airborne = true;
+
+	// determines how far a player gets sent after being hit
+	private double damagePercent;
 
 	/**
 	 * creates player (centered) at (posX,posY)
@@ -166,6 +169,22 @@ public class Player extends GameObject {
 	public void movePlayer() {
 		setX(getX() + (int) changeX);
 		setY(getY() + (int) changeY);
+	}
+
+	/**
+	 * player was hit
+	 */
+	public void hit(double damage, double knockback, int hitterX, int hitterY) {
+		double centerX = getX() + getWidth() / 2.0;
+		double centerY = getY() + getHeight() / 2.0;
+		double dx = centerX - hitterX;
+		double dy = centerY - hitterY;
+		double angle = Math.atan2(dy, dx); // launches away from the hitter
+
+		damagePercent += damage / 100.0;
+		double impulse = knockback * (1.0 + damagePercent);
+		changeX += Math.cos(angle) * impulse;
+		changeY += Math.sin(angle) * impulse;
 	}
 
 }

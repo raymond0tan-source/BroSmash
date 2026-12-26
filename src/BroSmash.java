@@ -33,6 +33,8 @@ public class BroSmash extends Game {
 	// platform
 	Platform platform;
 
+	// attacks
+
 	/**
 	 * Adds main menu
 	 */
@@ -181,6 +183,12 @@ public class BroSmash extends Game {
 
 	}
 
+	public void p1Attack() {
+		if (XKeyPressed()) {
+			p1.hit(1, 1, p2.getX() - p2.getWidth() / 2, p2.getY() - p2.getHeight() / 2);
+		}
+	}
+
 	/**
 	 * checks and moves player two
 	 */
@@ -246,6 +254,7 @@ public class BroSmash extends Game {
 			return;
 		}
 		p1Movement();
+		p1Attack();
 		p2Movement();
 
 	}
