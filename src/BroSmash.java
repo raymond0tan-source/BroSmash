@@ -133,18 +133,22 @@ public class BroSmash extends Game {
 	 */
 	public void p1Movement() {
 		p1.reduceDashCooldown();
+		p1.reduceHitstun();
 		// movement set if airborne
-		if (p1.getAirborne()) {
+		if (p1.getAirborne()) {// air movement
 			p1.airborneDeleceration();
-			if (p1.getCurDashCooldown() <= 0 && p1.getDashesRemaining() > 0) {
-				if (WKeyPressed()) {
-					p1.dashUp();
-				} else if (SKeyPressed()) {
-					p1.dashDown();
-				} else if (DKeyPressed()) {
-					p1.dashRight();
-				} else if (AKeyPressed()) {
-					p1.dashLeft();
+			// ensure not in hitstun
+			if (p1.getHitstunTicks() <= 0) {
+				if (p1.getCurDashCooldown() <= 0 && p1.getDashesRemaining() > 0) {
+					if (WKeyPressed()) {
+						p1.dashUp();
+					} else if (SKeyPressed()) {
+						p1.dashDown();
+					} else if (DKeyPressed()) {
+						p1.dashRight();
+					} else if (AKeyPressed()) {
+						p1.dashLeft();
+					}
 				}
 			}
 			// still allow player to move if cannot dash
@@ -194,30 +198,35 @@ public class BroSmash extends Game {
 	 */
 	public void p2Movement() {
 		p2.reduceDashCooldown();
+		p2.reduceHitstun();
 		// movement set if airborne
 		if (p2.getAirborne()) {
-			p2.airborneDeleceration();
-			if (p2.getCurDashCooldown() <= 0 && p2.getDashesRemaining() > 0) {
-				if (upKeyPressed()) {
-					p2.dashUp();
-				} else if (downKeyPressed()) {
-					p2.dashDown();
-				} else if (rightKeyPressed()) {
-					p2.dashRight();
-				} else if (leftKeyPressed()) {
-					p2.dashLeft();
+			p2.airborneDeleceration(); // air movement
+			// ensure not in hitstun
+			if (p2.getHitstunTicks() <= 0) {
+				if (p2.getCurDashCooldown() <= 0 && p2.getDashesRemaining() > 0) {
+					if (upKeyPressed()) {
+						p2.dashUp();
+					} else if (downKeyPressed()) {
+						p2.dashDown();
+					} else if (rightKeyPressed()) {
+						p2.dashRight();
+					} else if (leftKeyPressed()) {
+						p2.dashLeft();
+					}
 				}
-			}
-			// still allow player to move if cannot dash
-			else {
-				if (rightKeyPressed()) {
-					p2.airborneRunRight();
-				} else if (leftKeyPressed()) {
-					p2.airborneRunLeft();
+				// still allow player to move if cannot dash
+				else {
+					if (rightKeyPressed()) {
+						p2.airborneRunRight();
+					} else if (leftKeyPressed()) {
+						p2.airborneRunLeft();
+					}
 				}
-			}
 
+			}
 		}
+
 		// movement set if grounded
 		else {
 			if (upKeyPressed()) {

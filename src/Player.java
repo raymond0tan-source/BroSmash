@@ -37,6 +37,8 @@ public class Player extends GameObject {
 	// determines how far a player gets sent after being hit
 	private double damagePercent;
 
+	private int hitstunTicks;
+
 	/**
 	 * creates player (centered) at (posX,posY)
 	 */
@@ -90,25 +92,25 @@ public class Player extends GameObject {
 
 	// dash movement
 	public void dashUp() {
-		changeY = changeY * .25 - DASH_STRENGTH;
+		changeY = changeY * .5 - DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
 
 	public void dashDown() {
-		changeY = changeY * .25 + DASH_STRENGTH;
+		changeY = changeY * .5 + DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
 
 	public void dashRight() {
-		changeX = changeX * .25 + DASH_STRENGTH;
+		changeX = changeX * .5 + DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
 
 	public void dashLeft() {
-		changeX = changeX * .25 - DASH_STRENGTH;
+		changeX = changeX * .5 - DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
@@ -171,6 +173,16 @@ public class Player extends GameObject {
 		setY(getY() + (int) changeY);
 	}
 
+	public int getHitstunTicks() {
+		return hitstunTicks;
+	}
+
+	public void reduceHitstun() {
+		if (hitstunTicks > 0) {
+			hitstunTicks--;
+		}
+	}
+
 	/**
 	 * player was hit
 	 */
@@ -179,12 +191,22 @@ public class Player extends GameObject {
 		double centerY = getY() + getHeight() / 2.0;
 		double dx = centerX - hitterX;
 		double dy = centerY - hitterY;
+		// send other character up if on top of each other
+		if (dx == 0 && dy == 0) {
+			dy = -1;
+		}
 		double angle = Math.atan2(dy, dx); // launches away from the hitter
-
 		damagePercent += damage / 100.0;
 		double impulse = knockback * (1.0 + damagePercent);
+
+		// launches the player
 		changeX += Math.cos(angle) * impulse;
 		changeY += Math.sin(angle) * impulse;
+
+		// stuns player by a tenth of the impulse in seconds or a max of three seconds
+		hitstunTicks = (int) (Math.min(3, impulse / 10) * BroSmash.TICKS_PER_SECOND);
+		System.out.println(hitstunTicks / BroSmash.TICKS_PER_SECOND);
+
 	}
 
 }
