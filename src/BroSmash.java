@@ -8,6 +8,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
+import javax.swing.JLabel;
+
 public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
@@ -30,13 +32,15 @@ public class BroSmash extends Game {
 	Player p1;
 	Player p2;
 
+	// bare-bones percent displays
+	private JLabel p1PercentLabel;
+	private JLabel p2PercentLabel;
+
 	// platform
 	Platform platform;
 
-	// attacks
-
 	/**
-	 * Adds main menu
+	 * - Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);
@@ -49,27 +53,33 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes main menu
+	 * - removes main menu
 	 */
 	public void removeMainMenu() {
-		mainMenu.setVisible(false);
-		remove(mainMenu);
-		revalidate();
-		repaint();
+		if (mainMenu != null) {
+			mainMenu.setVisible(false);
+			remove(mainMenu);
+			mainMenu = null;
+			revalidate();
+			repaint();
+		}
 	}
 
 	/**
-	 * removes weapon select
+	 * - removes weapon select
 	 */
 	public void removeWeaponSelect() {
-		weaponSelect.setVisible(false);
-		remove(weaponSelect);
-		revalidate();
-		repaint();
+		if (weaponSelect != null) {
+			weaponSelect.setVisible(false);
+			remove(weaponSelect);
+			weaponSelect = null;
+			revalidate();
+			repaint();
+		}
 	}
 
 	/**
-	 * removes main menu and creates weapon select
+	 * - removes main menu and creates weapon select
 	 */
 	public void startWeaponSelect() {
 		removeMainMenu();
@@ -77,7 +87,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * removes weapon select and creates fighting screen
+	 * - removes weapon select and creates fighting screen
 	 */
 	public void startGame() {
 		removeWeaponSelect();
@@ -86,7 +96,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * starts up the game
+	 * - starts up the game
 	 */
 	public static void main(String[] args) {
 		BroSmash game = new BroSmash();
@@ -97,7 +107,7 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * runs when game is created
+	 * - runs when game is created
 	 */
 	@Override
 	public void setup() {
@@ -109,7 +119,7 @@ public class BroSmash extends Game {
 	// ------------------- Game Logic -------------------
 
 	/**
-	 * sets all game objects needed to play
+	 * - sets all game objects needed to play
 	 */
 	public void createGame() {
 		// set up main platform
@@ -125,21 +135,39 @@ public class BroSmash extends Game {
 
 		add(p2);
 		add(p1);
+
+		p1PercentLabel = new JLabel("0%");
+		p1PercentLabel.setForeground(Color.WHITE);
+		p1PercentLabel.setBounds(50, 20, 100, 30);
+		add(p1PercentLabel);
+
+		p2PercentLabel = new JLabel("0%");
+		p2PercentLabel.setForeground(Color.WHITE);
+		p2PercentLabel.setBounds(getFieldWidth() - 150, 20, 100, 30);
+		add(p2PercentLabel);
+
 		gameRunning = true;
 	}
 
+	public void updatePercentLabels() {
+		int p1Display = (int) (p1.getDamagePercent() * 100);
+		int p2Display = (int) (p2.getDamagePercent() * 100);
+
+		p1PercentLabel.setText(p1Display + "%");
+		p2PercentLabel.setText(p2Display + "%");
+	}
+
 	/**
-	 * checks and moves player one
+	 * - checks and moves player one
 	 */
 	public void p1Movement() {
 		p1.reduceDashCooldown();
 		p1.reduceHitstun();
-		// movement set if airborne
-		if (p1.getAirborne()) {// air movement
-			p1.airborneDeleceration();
-			// ensure not in hitstun
-			if (p1.getHitstunTicks() <= 0) {
-				if (p1.getCurDashCooldown() <= 0 && p1.getDashesRemaining() > 0) {
+		if (!p1.isInHitstun()) {
+			// movement set if airborne
+			if (p1.getAirborne()) {
+				p1.airborneDeleceration();
+				if (EKeyPressed() && p1.getCurDashCooldown() <= 0 && p1.getDashesRemaining() > 0) {
 					if (WKeyPressed()) {
 						p1.dashUp();
 					} else if (SKeyPressed()) {
@@ -150,41 +178,43 @@ public class BroSmash extends Game {
 						p1.dashLeft();
 					}
 				}
-			}
-			// still allow player to move if cannot dash
-			else {
-				if (DKeyPressed()) {
-					p1.airborneRunRight();
-				} else if (AKeyPressed()) {
-					p1.airborneRunLeft();
+				// still allow player to move if cannot dash
+				else {
+					if (DKeyPressed()) {
+						p1.airborneRunRight();
+					} else if (AKeyPressed()) {
+						p1.airborneRunLeft();
+					}
 				}
 			}
-
-		}
-		// movement set if grounded
-		else {
-			if (WKeyPressed()) {
-				p1.dashUp();
-			} else if (SKeyPressed()) {
-				// dodge or smth?
-			} else if (DKeyPressed()) {
-				p1.runRight();
-			} else if (AKeyPressed()) {
-				p1.runLeft();
-			}
-			// no key pressed
+			// movement set if grounded
 			else {
-				p1.standStill();
+				if (WKeyPressed()) {
+					p1.dashUp();
+				} else if (SKeyPressed()) {
+					// dodge or smth?
+				} else if (DKeyPressed()) {
+					p1.runRight();
+				} else if (AKeyPressed()) {
+					p1.runLeft();
+				}
+				// no key pressed
+				else {
+					p1.standStill();
+				}
 			}
-
 		}
+
 		// logic when touching platform
 		if (platform.isTouchingPlayer(p1)) {
 			p1.resetDashesRemaining();
-			platform.PlayerCollision(p1);
+			handlePlayerCollisionIfNeeded(p1);
 		}
 		p1.movePlayer();
+	}
 
+	private void handlePlayerCollisionIfNeeded(Player p) {
+		platform.handlePlayerCollision(p);
 	}
 
 	public void p1Attack() {
@@ -194,17 +224,16 @@ public class BroSmash extends Game {
 	}
 
 	/**
-	 * checks and moves player two
+	 * - checks and moves player two
 	 */
 	public void p2Movement() {
 		p2.reduceDashCooldown();
 		p2.reduceHitstun();
-		// movement set if airborne
-		if (p2.getAirborne()) {
-			p2.airborneDeleceration(); // air movement
-			// ensure not in hitstun
-			if (p2.getHitstunTicks() <= 0) {
-				if (p2.getCurDashCooldown() <= 0 && p2.getDashesRemaining() > 0) {
+		if (!p2.isInHitstun()) {
+			// movement set if airborne
+			if (p2.getAirborne()) {
+				p2.airborneDeleceration();
+				if (rightControlKeyPressed() && p2.getCurDashCooldown() <= 0 && p2.getDashesRemaining() > 0) {
 					if (upKeyPressed()) {
 						p2.dashUp();
 					} else if (downKeyPressed()) {
@@ -223,38 +252,35 @@ public class BroSmash extends Game {
 						p2.airborneRunLeft();
 					}
 				}
-
 			}
-		}
-
-		// movement set if grounded
-		else {
-			if (upKeyPressed()) {
-				p2.dashUp();
-			} else if (downKeyPressed()) {
-				// dodge or smth?
-			} else if (rightKeyPressed()) {
-				p2.runRight();
-			} else if (leftKeyPressed()) {
-				p2.runLeft();
-			}
-			// no key pressed
+			// movement set if grounded
 			else {
-				p2.standStill();
+				if (upKeyPressed()) {
+					p2.dashUp();
+				} else if (downKeyPressed()) {
+					// dodge or smth?
+				} else if (rightKeyPressed()) {
+					p2.runRight();
+				} else if (leftKeyPressed()) {
+					p2.runLeft();
+				}
+				// no key pressed
+				else {
+					p2.standStill();
+				}
 			}
-
 		}
+
 		// logic when touching platform
 		if (platform.isTouchingPlayer(p2)) {
 			p2.resetDashesRemaining();
-			platform.PlayerCollision(p2);
+			handlePlayerCollisionIfNeeded(p2);
 		}
 		p2.movePlayer();
-
 	}
 
 	/**
-	 * runs every tick of delay
+	 * - runs every tick of delay
 	 */
 	@Override
 	public void act() {
@@ -265,6 +291,6 @@ public class BroSmash extends Game {
 		p1Movement();
 		p1Attack();
 		p2Movement();
-
+		updatePercentLabels();
 	}
 }

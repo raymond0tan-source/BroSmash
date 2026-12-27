@@ -1,23 +1,27 @@
 import java.awt.Color;
 /*
- * Raymond Tan
- * 2026-12-24
- * Player class
+- Raymond Tan
+- 2026-12-24
+- Player class
  */
 
 public class Player extends GameObject {
 
 	private static final double DASH_STRENGTH = 15;
 	private static final double DECELERATION = DASH_STRENGTH / 20;
+	private static final double AIR_DECELERATION = DECELERATION * 0.25;
 	private static final double SPEED = DASH_STRENGTH / 2;
 
-	// dash counter in the air
-	private static final int MAX_DASHES = 5;
+	// dash counter in the air (4 dashes total)
+	private static final int MAX_DASHES = 4;
 	private int dashesRemaining = MAX_DASHES;
 
 	// dash cooldown
 	private static final int DASH_COOLDOWN = (int) (BroSmash.TICKS_PER_SECOND * .25); // .25 second dash cooldown
 	private int curDashCooldown;
+
+	// hitstun timer in ticks
+	private int hitstunTimer;
 
 	// player direction (might not need this later)
 	private enum Direction {
@@ -40,7 +44,7 @@ public class Player extends GameObject {
 	private int hitstunTicks;
 
 	/**
-	 * creates player (centered) at (posX,posY)
+	 * - creates player (centered) at (posX,posY)
 	 */
 	public Player(BroSmash game, int posX, int posY, Platform platform, Color color) {
 		this.game = game;
@@ -115,18 +119,22 @@ public class Player extends GameObject {
 		dashesRemaining--;
 	}
 
-	// air dash running (allows players to move in the air with no dashes, slower to
-	// punish players)
+	// air dash running (allows players to move in the air with no dashes, while
+	// preserving momentum)
 	public void airborneRunRight() {
-		changeX = Math.max(changeX, SPEED / 2);
+		if (changeX < SPEED) {
+			changeX = Math.min(SPEED, changeX + AIR_DECELERATION * 2);
+		}
 	}
 
 	public void airborneRunLeft() {
-		changeX = Math.min(changeX, -SPEED / 2);
+		if (changeX > -SPEED) {
+			changeX = Math.max(-SPEED, changeX - AIR_DECELERATION * 2);
+		}
 	}
 
 	/**
-	 * @return airborne
+	 * - @return airborne
 	 */
 	public boolean getAirborne() {
 		return airborne;
@@ -152,21 +160,25 @@ public class Player extends GameObject {
 		this.changeY = changeY;
 	}
 
+	public double getDamagePercent() {
+		return damagePercent;
+	}
+
 	/**
-	 * Change character speed based on airborne deceleration
+	 * - Change character speed based on airborne deceleration
 	 */
 	public void airborneDeleceration() {
-		changeY += +DECELERATION; // gravity
-		// decelerate player to a standstill
+		changeY += DECELERATION; // gravity
+		// gentle horizontal slowdown so air movement keeps momentum
 		if (changeX > 0) {
-			changeX = Math.max(0, changeX - DECELERATION);
+			changeX = Math.max(0, changeX - AIR_DECELERATION);
 		} else if (changeX < 0) {
-			changeX = Math.min(0, changeX + DECELERATION);
+			changeX = Math.min(0, changeX + AIR_DECELERATION);
 		}
 	}
 
 	/**
-	 * moves player
+	 * - moves player
 	 */
 	public void movePlayer() {
 		setX(getX() + (int) changeX);
@@ -177,6 +189,14 @@ public class Player extends GameObject {
 		return hitstunTicks;
 	}
 
+	public boolean isInHitstun() {
+		if (hitstunTimer > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
 	public void reduceHitstun() {
 		if (hitstunTicks > 0) {
 			hitstunTicks--;
@@ -184,7 +204,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-	 * player was hit
+	 * - player was hit
 	 */
 	public void hit(double damage, double knockback, int hitterX, int hitterY) {
 		double centerX = getX() + getWidth() / 2.0;

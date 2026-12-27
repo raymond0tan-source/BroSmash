@@ -15,6 +15,9 @@ public class Attack extends GameObject {
 	private int changeY;
 	private int changeWidth;
 	private int changeHeight;
+	
+	
+	//create size
 
 	/**
 	 * constructor used to for stationary attacks

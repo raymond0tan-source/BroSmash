@@ -1,7 +1,7 @@
 /*
- * This code is protected under the Gnu General Public License (Copyleft), 2005 by
- * IBM and the Computer Science Teachers of America organization. It may be freely
- * modified and redistributed under educational fair use.
+- This code is protected under the Gnu General Public License (Copyleft), 2005 by
+- IBM and the Computer Science Teachers of America organization. It may be freely
+- modified and redistributed under educational fair use.
  */
 
 import java.awt.Color;
@@ -17,24 +17,21 @@ import java.util.ArrayList;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
 import javax.swing.Timer;
 
 /**
- * An abstract Game class which can be built into Pong.<br>
- * <br>
- * The default controls are for "Player 1" to move with the 'W', 'A', 'S' and
- * 'D' keys and attack with the 'X', 'C' and 'V' keys, and "Player 2" to move
- * with the arrow keys and attack with the 'I', 'O' and 'P' keys.<br>
- * <br>
- * Before the Game begins, the <code>setup</code> method is executed. This will
- * allow the programmer to add any objects to the game and set them up. When the
- * game begins, the <code>act</code> method is executed every millisecond. This
- * will allow the programmer to check for user input and respond to it.
- * 
- * @see GameObject
+- An abstract Game class which can be built into Pong.<br>
+- <br>
+- The default controls are for "Player 1" to move with the 'W', 'A', 'S' and
+- 'D' keys and attack with the 'X', 'C' and 'V' keys, and "Player 2" to move
+- with the arrow keys and attack with the 'I', 'O' and 'P' keys.<br>
+- <br>
+- Before the Game begins, the <code>setup</code> method is executed. This will
+- allow the programmer to add any objects to the game and set them up. When the
+- game begins, the <code>act</code> method is executed every millisecond. This
+- will allow the programmer to check for user input and respond to it.
+- 
+- @see GameObject
  */
 public abstract class Game extends JFrame {
 	private boolean _isSetup = false;
@@ -43,226 +40,254 @@ public abstract class Game extends JFrame {
 	private Timer _t;
 
 	/**
-	 * <code>true</code> if the 'W' key is being held down
+- <code>true</code> if the 'W' key is being held down
 	 */
 	private boolean p1Up = false;
 
 	/**
-	 * <code>true</code> if the 'S' key is being held down.
+- <code>true</code> if the 'S' key is being held down.
 	 */
 	private boolean p1Down = false;
 
 	/**
-	 * <code>true</code> if the 'A' key is being held down
+- <code>true</code> if the 'A' key is being held down
 	 */
 	private boolean p1Left = false;
 
 	/**
-	 * <code>true</code> if the 'D' key is being held down.
+- <code>true</code> if the 'D' key is being held down.
 	 */
 	private boolean p1Right = false;
 
 	/**
-	 * <code>true</code> if the 'X' key is being held down.
+- <code>true</code> if the 'E' key is being held down.
+	 */
+	private boolean p1Dash = false;
+
+	/**
+- <code>true</code> if the 'X' key is being held down.
 	 */
 	private boolean p1AtkOne = false;
 
 	/**
-	 * <code>true</code> if the 'C' key is being held down.
+- <code>true</code> if the 'C' key is being held down.
 	 */
 	private boolean p1AtkTwo = false;
 
 	/**
-	 * <code>true</code> if the 'V' key is being held down.
+- <code>true</code> if the 'V' key is being held down.
 	 */
 	private boolean p1AtkThree = false;
 
 	/**
-	 * <code>true</code> if the 'Up Arrow' key is being held down
+- <code>true</code> if the 'Up Arrow' key is being held down
 	 */
 	private boolean p2Up = false;
 
 	/**
-	 * <code>true</code> if the 'Down Arrow' key is being held down.
+- <code>true</code> if the 'Down Arrow' key is being held down.
 	 */
 	private boolean p2Down = false;
 
 	/**
-	 * <code>true</code> if the 'Left Arrow' key is being held down
+- <code>true</code> if the 'Left Arrow' key is being held down
 	 */
 	private boolean p2Left = false;
 
 	/**
-	 * <code>true</code> if the 'Right Arrow' key is being held down.
+- <code>true</code> if the 'Right Arrow' key is being held down.
 	 */
 	private boolean p2Right = false;
 
 	/**
-	 * <code>true</code> if the 'I' key is being held down.
+- <code>true</code> if the Right Control key is being held down.
+	 */
+	private boolean p2Dash = false;
+
+	/**
+- <code>true</code> if the 'I' key is being held down.
 	 */
 	private boolean p2AtkOne = false;
 
 	/**
-	 * <code>true</code> if the 'O' key is being held down.
+- <code>true</code> if the 'O' key is being held down.
 	 */
 	private boolean p2AtkTwo = false;
 
 	/**
-	 * <code>true</code> if the 'P' key is being held down.
+- <code>true</code> if the 'P' key is being held down.
 	 */
 	private boolean p2AtkThree = false;
 
 	/**
-	 * Returns <code>true</code> if the 'W' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'W' key is being pressed down
+- Returns <code>true</code> if the 'W' key is being pressed down
+- 
+- @return <code>true</code> if the 'W' key is being pressed down
 	 */
 	public boolean WKeyPressed() {
 		return p1Up;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'S' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'S' key is being pressed down
+- Returns <code>true</code> if the 'S' key is being pressed down
+- 
+- @return <code>true</code> if the 'S' key is being pressed down
 	 */
 	public boolean SKeyPressed() {
 		return p1Down;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'A' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'A' key is being pressed down
+- Returns <code>true</code> if the 'A' key is being pressed down
+- 
+- @return <code>true</code> if the 'A' key is being pressed down
 	 */
 	public boolean AKeyPressed() {
 		return p1Left;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'D' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'D' key is being pressed down
+- Returns <code>true</code> if the 'D' key is being pressed down
+- 
+- @return <code>true</code> if the 'D' key is being pressed down
 	 */
 	public boolean DKeyPressed() {
 		return p1Right;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'X' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'X' key is being pressed down
+- Returns <code>true</code> if the 'E' key is being pressed down
+- 
+- @return <code>true</code> if the 'E' key is being pressed down
+	 */
+	public boolean EKeyPressed() {
+		return p1Dash;
+	}
+
+	/**
+- Returns <code>true</code> if the 'X' key is being pressed down
+- 
+- @return <code>true</code> if the 'X' key is being pressed down
 	 */
 	public boolean XKeyPressed() {
 		return p1AtkOne;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'C' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'C' key is being pressed down
+- Returns <code>true</code> if the 'C' key is being pressed down
+- 
+- @return <code>true</code> if the 'C' key is being pressed down
 	 */
 	public boolean CKeyPressed() {
 		return p1AtkTwo;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'V' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'V' key is being pressed down
+- Returns <code>true</code> if the 'V' key is being pressed down
+- 
+- @return <code>true</code> if the 'V' key is being pressed down
 	 */
 	public boolean VKeyPressed() {
 		return p1AtkThree;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'Up Arrow' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'Up Arrow' key is being pressed down
+- Returns <code>true</code> if the 'Up Arrow' key is being pressed down
+- 
+- @return <code>true</code> if the 'Up Arrow' key is being pressed down
 	 */
 	public boolean upKeyPressed() {
 		return p2Up;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'Down Arrow' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'Down Arrow' key is being pressed down
+- Returns <code>true</code> if the 'Down Arrow' key is being pressed down
+- 
+- @return <code>true</code> if the 'Down Arrow' key is being pressed down
 	 */
 	public boolean downKeyPressed() {
 		return p2Down;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'Left Arrow' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'Left Arrow' key is being pressed down
+- Returns <code>true</code> if the 'Left Arrow' key is being pressed down
+- 
+- @return <code>true</code> if the 'Left Arrow' key is being pressed down
 	 */
 	public boolean leftKeyPressed() {
 		return p2Left;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'Right Arrow' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'Right Arrow' key is being pressed down
+- Returns <code>true</code> if the 'Right Arrow' key is being pressed down
+- 
+- @return <code>true</code> if the 'Right Arrow' key is being pressed down
 	 */
 	public boolean rightKeyPressed() {
 		return p2Right;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'I' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'I' key is being pressed down
+- Returns <code>true</code> if the Right Control key is being pressed down
+- 
+- @return <code>true</code> if the Right Control key is being pressed down
+	 */
+	public boolean rightControlKeyPressed() {
+		return p2Dash;
+	}
+
+	/**
+- Returns <code>true</code> if the 'I' key is being pressed down
+- 
+- @return <code>true</code> if the 'I' key is being pressed down
 	 */
 	public boolean IKeyPressed() {
 		return p2AtkOne;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'O' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'O' key is being pressed down
+- Returns <code>true</code> if the 'O' key is being pressed down
+- 
+- @return <code>true</code> if the 'O' key is being pressed down
 	 */
 	public boolean OKeyPressed() {
 		return p2AtkTwo;
 	}
 
 	/**
-	 * Returns <code>true</code> if the 'P' key is being pressed down
-	 * 
-	 * @return <code>true</code> if the 'P' key is being pressed down
+- Returns <code>true</code> if the 'P' key is being pressed down
+- 
+- @return <code>true</code> if the 'P' key is being pressed down
 	 */
 	public boolean PKeyPressed() {
 		return p2AtkThree;
 	}
 
 	/**
-	 * When implemented, this will allow the programmer to initialize the game
-	 * before it begins running
-	 * 
-	 * Adding objects to the game and setting their initial positions should be done
-	 * here.
-	 * 
-	 * @see GameObject
+- When implemented, this will allow the programmer to initialize the game
+- before it begins running
+- 
+- Adding objects to the game and setting their initial positions should be done
+- here.
+- 
+- @see GameObject
 	 */
 	public abstract void setup();
 
 	/**
-	 * When the game begins, this method will automatically be executed every
-	 * millisecond
-	 * 
-	 * This may be used as a control method for checking user input and collision
-	 * between any game objects
+- When the game begins, this method will automatically be executed every
+- millisecond
+- 
+- This may be used as a control method for checking user input and collision
+- between any game objects
 	 */
 	public abstract void act();
 
 	/**
-	 * Sets up the game and any objects.
+- Sets up the game and any objects.
 	 *
-	 * This method should never be called by anything other than a <code>main</code>
-	 * method after the frame becomes visible.
+- This method should never be called by anything other than a <code>main</code>
+- method after the frame becomes visible.
 	 */
 	public void initComponents() {
 		getContentPane().setBackground(Color.BLACK);
@@ -275,13 +300,13 @@ public abstract class Game extends JFrame {
 	}
 
 	/**
-	 * Adds a game object to the screen
-	 * 
-	 * Any added objects will have their <code>act</code> method called every
-	 * millisecond
-	 * 
-	 * @param o the <code>GameObject</code> to add.
-	 * @see GameObject#act()
+- Adds a game object to the screen
+- 
+- Any added objects will have their <code>act</code> method called every
+- millisecond
+- 
+- @param o the <code>GameObject</code> to add.
+- @see GameObject#act()
 	 */
 	public void add(GameObject o) {
 		_ObjectList.add(o);
@@ -289,10 +314,10 @@ public abstract class Game extends JFrame {
 	}
 
 	/**
-	 * Removes a game object from the screen
-	 * 
-	 * @param o the <code>GameObject</code> to remove
-	 * @see GameObject
+- Removes a game object from the screen
+- 
+- @param o the <code>GameObject</code> to remove
+- @see GameObject
 	 */
 	public void remove(GameObject o) {
 		_ObjectList.remove(o);
@@ -300,34 +325,34 @@ public abstract class Game extends JFrame {
 	}
 
 	/**
-	 * Sets the millisecond delay between calls to <code>act</code> methods.
-	 * 
-	 * Increasing the delay will make the game run "slower." The default delay is 1
-	 * millisecond.
-	 * 
-	 * @param delay the number of milliseconds between calls to <code>act</code>
-	 * @see Game#act()
-	 * @see GameObject#act()
+- Sets the millisecond delay between calls to <code>act</code> methods.
+- 
+- Increasing the delay will make the game run "slower." The default delay is 1
+- millisecond.
+- 
+- @param delay the number of milliseconds between calls to <code>act</code>
+- @see Game#act()
+- @see GameObject#act()
 	 */
 	public void setDelay(int delay) {
 		_t.setDelay(delay);
 	}
 
 	/**
-	 * Sets the background color of the playing field
-	 * 
-	 * The default color is black
-	 * 
-	 * @see java.awt.Color
+- Sets the background color of the playing field
+- 
+- The default color is black
+- 
+- @see java.awt.Color
 	 */
 	public void setBackground(Color c) {
 		getContentPane().setBackground(c);
 	}
 
 	/**
-	 * The default constructor for the game.
-	 * 
-	 * The default window size is maximized, defaults to 400x400 when minimized
+- The default constructor for the game.
+- 
+- The default window size is maximized, defaults to 400x400 when minimized
 	 */
 	public Game() {
 		setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -356,20 +381,32 @@ public abstract class Game extends JFrame {
 			}
 
 			public void keyPressed(KeyEvent e) {
-				setKey(e.getKeyCode(), true);
+				if (e.getKeyCode() == KeyEvent.VK_CONTROL) {
+					if (e.getKeyLocation() == KeyEvent.KEY_LOCATION_RIGHT) {
+						p2Dash = true;
+					}
+				} else {
+					setKey(e.getKeyCode(), true);
+				}
 			}
 
 			public void keyReleased(KeyEvent e) {
-				setKey(e.getKeyCode(), false);
+				if (e.getKeyCode() == KeyEvent.VK_CONTROL) {
+					if (e.getKeyLocation() == KeyEvent.KEY_LOCATION_RIGHT) {
+						p2Dash = false;
+					}
+				} else {
+					setKey(e.getKeyCode(), false);
+				}
 			}
 		});
 	}
 
 	/**
-	 * Records whether a control key is being held down
-	 * 
-	 * @param code the key code of the key that was pressed or released
-	 * @param held <code>true</code> if pressed, <code>false</code> if released
+- Records whether a control key is being held down
+- 
+- @param code the key code of the key that was pressed or released
+- @param held <code>true</code> if pressed, <code>false</code> if released
 	 */
 	private void setKey(int code, boolean held) {
 		switch (code) {
@@ -385,6 +422,9 @@ public abstract class Game extends JFrame {
 			break;
 		case KeyEvent.VK_D:
 			p1Right = held;
+			break;
+		case KeyEvent.VK_E:
+			p1Dash = held;
 			break;
 		case KeyEvent.VK_X:
 			p1AtkOne = held;
@@ -421,29 +461,29 @@ public abstract class Game extends JFrame {
 	}
 
 	/**
-	 * Starts updates to the game
+- Starts updates to the game
 	 *
-	 * The game should automatically start.
-	 * 
-	 * @see Game#stopGame()
+- The game should automatically start.
+- 
+- @see Game#stopGame()
 	 */
 	public void startGame() {
 		_t.start();
 	}
 
 	/**
-	 * Stops updates to the game
+- Stops updates to the game
 	 *
-	 * This can act like a "pause" method
-	 * 
-	 * @see Game#startGame()
+- This can act like a "pause" method
+- 
+- @see Game#startGame()
 	 */
 	public void stopGame() {
 		_t.stop();
 	}
 
 	/**
-	 * Displays a dialog that says "Player 1 Wins!"
+- Displays a dialog that says "Player 1 Wins!"
 	 *
 	 */
 	public void p1Wins() {
@@ -452,7 +492,7 @@ public abstract class Game extends JFrame {
 	}
 
 	/**
-	 * Displays a dialog that says "Player 2 Wins!"
+- Displays a dialog that says "Player 2 Wins!"
 	 *
 	 */
 	public void p2Wins() {
@@ -461,18 +501,18 @@ public abstract class Game extends JFrame {
 	}
 
 	/**
-	 * Gets the pixel width of the visible playing field
-	 * 
-	 * @return a width in pixels
+- Gets the pixel width of the visible playing field
+- 
+- @return a width in pixels
 	 */
 	public int getFieldWidth() {
 		return getContentPane().getBounds().width;
 	}
 
 	/**
-	 * Gets the pixel height of the visible playing field
-	 * 
-	 * @return a height in pixels
+- Gets the pixel height of the visible playing field
+- 
+- @return a height in pixels
 	 */
 	public int getFieldHeight() {
 		return getContentPane().getBounds().height;

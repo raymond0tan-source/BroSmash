@@ -3,6 +3,8 @@ import java.awt.Graphics;
 
 public class Platform extends GameObject {
 
+	private static final double BOUNCE_FACTOR = 0.75;
+
 	public Platform(int x, int y, int width, int height) {
 		setX(x);
 		setY(y);
@@ -21,7 +23,7 @@ public class Platform extends GameObject {
 	}
 
 	/**
-	 * checks if a player is touching or landing on this platform
+- checks if a player is touching or landing on this platform
 	 */
 	public boolean isTouchingPlayer(Player p) {
 		if (p == null) {
@@ -49,10 +51,10 @@ public class Platform extends GameObject {
 	}
 
 	/**
-	 * runs platform collision logic for a player (moves player up when landing on
-	 * top)
+- runs platform collision logic for a player (moves player up when landing on
+- top, or bounces if in hitstun)
 	 */
-	public void PlayerCollision(Player p) {
+	public void handlePlayerCollision(Player p) {
 		if (p == null) {
 			return;
 		}
@@ -73,23 +75,44 @@ public class Platform extends GameObject {
 		boolean overlapXNext = nextX + p.getWidth() > platLeft && nextX < platRight;
 		boolean overlapYNext = nextY + p.getHeight() > platTop && nextY < platBottom;
 
-		// if player is falling onto top of platform, move player up onto it
+		// if player is falling onto top of platform
 		if (p.getChangeY() >= 0 && overlapXNext && prevBottom <= platTop + 6 && nextY + p.getHeight() >= platTop) {
 			p.setY(platTop - p.getHeight());
-			p.setChangeY(0);
+			if (p.isInHitstun()) {
+				// bounce upward off the top of the platform
+				p.setChangeY(-Math.abs(p.getChangeY()) * BOUNCE_FACTOR);
+				p.setAirborne(true);
+			} else {
+				p.setChangeY(0);
+			}
 		} else if (overlapXNext && overlapYNext) {
 			if (p.getChangeY() < 0 && prevTop >= platBottom - 6) {
 				// hit underside of platform while moving up
 				p.setY(platBottom);
-				p.setChangeY(0);
+				if (p.isInHitstun()) {
+					// bounce downward off underside
+					p.setChangeY(Math.abs(p.getChangeY()) * BOUNCE_FACTOR);
+				} else {
+					p.setChangeY(0);
+				}
 			} else if (p.getChangeX() > 0 && prevRight <= platLeft + 6) {
 				// hit left side of platform
 				p.setX(platLeft - p.getWidth());
-				p.setChangeX(0);
+				if (p.isInHitstun()) {
+					// bounce back to the left
+					p.setChangeX(-Math.abs(p.getChangeX()) * BOUNCE_FACTOR);
+				} else {
+					p.setChangeX(0);
+				}
 			} else if (p.getChangeX() < 0 && prevLeft >= platRight - 6) {
 				// hit right side of platform
 				p.setX(platRight);
-				p.setChangeX(0);
+				if (p.isInHitstun()) {
+					// bounce back to the right
+					p.setChangeX(Math.abs(p.getChangeX()) * BOUNCE_FACTOR);
+				} else {
+					p.setChangeX(0);
+				}
 			}
 		}
 	}
