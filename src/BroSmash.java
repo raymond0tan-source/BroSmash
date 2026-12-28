@@ -7,6 +7,7 @@
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.util.ArrayList;
 
 import javax.swing.JLabel;
 
@@ -38,9 +39,12 @@ public class BroSmash extends Game {
 
 	// platform
 	Platform platform;
+	
+	// stores all attacks
+	ArrayList<Attack> attacks = new ArrayList<>();
 
 	/**
-	 * - Adds main menu
+	 * Adds main menu
 	 */
 	public void addMainMenu() {
 		mainMenu = new MainMenu(this);

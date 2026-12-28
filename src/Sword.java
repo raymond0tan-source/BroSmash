@@ -10,8 +10,8 @@ public class Sword extends Weapon {
 
 	@Override
 	public void upAttack() {
-		// TODO Auto-generated method stub
-
+		Attack upAttack = new Attack(10, 2 * game.TICKS_PER_SECOND, player.getX(), player.getY(),10,10);
+		
 	}
 
 	@Override
