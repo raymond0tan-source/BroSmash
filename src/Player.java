@@ -44,6 +44,11 @@ public class Player extends GameObject {
 
 	private int hitstunTicks;
 
+	// weapons
+	Weapon weaponOne = new Sword(this);
+	Weapon weaponTwo;
+	Weapon weaponThree;
+
 	/**
 	 * - creates player (centered) at (posX,posY)
 	 */
@@ -167,7 +172,7 @@ public class Player extends GameObject {
 	public void airborneDeleceration() {
 		changeY += GRAVITY; // gravity
 		// slowdown the character if the dash up
-		if(changeY < -SPEED) {
+		if (changeY < -SPEED) {
 			changeY += DECELERATION;
 		}
 		// gentle horizontal slowdown so air movement keeps momentum
@@ -202,6 +207,10 @@ public class Player extends GameObject {
 		if (hitstunTicks > 0) {
 			hitstunTicks--;
 		}
+	}
+
+	public void attackOne() {
+		game.addAttack(weaponOne.upAttack());
 	}
 
 	/**

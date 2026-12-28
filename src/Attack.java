@@ -16,14 +16,13 @@ public class Attack extends GameObject {
 	private int changeWidth;
 	private int changeHeight;
 
-	// create size
+	private Player player; // attacker
 
 	/**
 	 * constructor used to for stationary attacks
 	 * 
-	 * @param damage damage
+	 * @param damage   damage
 	 * @param lifeSpan lifespan
-	 * 
 	 */
 	public Attack(int damage, int lifespan, int posX, int posY, int width, int height) {
 		this.damage = damage;
@@ -34,6 +33,22 @@ public class Attack extends GameObject {
 		setY(posY - height / 2);
 		setColor(Color.ORANGE);
 	}
+
+	public void reduceLifeSpan() {
+		lifespan--;
+	}
+
+	public int getLifeSpan() {
+		return lifespan;
+	}
+	
+	public int getDamage() {
+		return damage;
+	}
+	public int getKnockback() {
+		return knockback;
+	}
+	
 
 	@Override
 	public void act() {

@@ -1,35 +1,30 @@
 
 public class Sword extends Weapon {
-	private BroSmash game;
 	private Player player;
 
-	public Sword(BroSmash game, Player player) {
-		this.game = game;
+	public Sword(Player player) {
 		this.player = player;
 	}
 
 	@Override
-	public void upAttack() {
-		Attack upAttack = new Attack(10, 2 * game.TICKS_PER_SECOND, player.getX(), player.getY(),10,10);
-		
-	}
-
-	@Override
-	public void leftAttack() {
-		// TODO Auto-generated method stub
+	public Attack upAttack() {
+		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 40, 40);
 
 	}
 
 	@Override
-	public void rightAttack() {
-		// TODO Auto-generated method stub
-
+	public Attack leftAttack() {
+		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 10, 10);
 	}
 
 	@Override
-	public void downAttack() {
-		// TODO Auto-generated method stub
+	public Attack rightAttack() {
+		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 10, 10);
+	}
 
+	@Override
+	public Attack downAttack() {
+		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 10, 10);
 	}
 
 	@Override

@@ -39,7 +39,7 @@ public class BroSmash extends Game {
 
 	// platform
 	Platform platform;
-	
+
 	// stores all attacks
 	ArrayList<Attack> attacks = new ArrayList<>();
 
@@ -125,7 +125,7 @@ public class BroSmash extends Game {
 	/**
 	 * - sets all game objects needed to play
 	 */
-	public void createGame() {
+	private void createGame() {
 		// set up main platform
 		platform = new Platform(getFieldWidth() / 4, (int) (getFieldHeight() * 0.7), getFieldWidth() / 2, 25);
 		add(platform);
@@ -153,7 +153,7 @@ public class BroSmash extends Game {
 		gameRunning = true;
 	}
 
-	public void updatePercentLabels() {
+	private void updatePercentLabels() {
 		int p1Display = (int) (p1.getDamagePercent() * 100);
 		int p2Display = (int) (p2.getDamagePercent() * 100);
 
@@ -164,7 +164,7 @@ public class BroSmash extends Game {
 	/**
 	 * - checks and moves player one
 	 */
-	public void p1Movement() {
+	private void p1Movement() {
 		p1.reduceDashCooldown();
 		p1.reduceHitstun();
 		if (!p1.isInHitstun()) {
@@ -221,16 +221,16 @@ public class BroSmash extends Game {
 		platform.handlePlayerCollision(p);
 	}
 
-	public void p1Attack() {
+	private void p1Attack() {
 		if (XKeyPressed()) {
-			p1.hit(3, 3, p2.getX() - p2.getWidth() / 2, p2.getY() - p2.getHeight() / 2);
+			p1.attackOne();
 		}
 	}
 
 	/**
 	 * - checks and moves player two
 	 */
-	public void p2Movement() {
+	private void p2Movement() {
 		p2.reduceDashCooldown();
 		p2.reduceHitstun();
 		if (!p2.isInHitstun()) {
@@ -283,6 +283,33 @@ public class BroSmash extends Game {
 		p2.movePlayer();
 	}
 
+	public void addAttack(Attack attack) {
+		add(attack);
+		attacks.add(attack);
+		revalidate();
+		repaint();
+	}
+	private void attackLogic() {
+		ArrayList<Attack> toRemove = new ArrayList<>();
+
+		for (Attack attack : attacks) {
+			if (attack.getLifeSpan() <= 0) {
+				attack.setVisible(false);
+				remove(attack);
+				toRemove.add(attack); // Collect for later removal
+			} else {
+				attack.reduceLifeSpan();
+			}
+		}
+
+		// Remove everything from the main list after looping
+		if (!toRemove.isEmpty()) {
+			attacks.removeAll(toRemove);
+			revalidate();
+			repaint();
+		}
+	}
+
 	/**
 	 * - runs every tick of delay
 	 */
@@ -296,5 +323,7 @@ public class BroSmash extends Game {
 		p1Attack();
 		p2Movement();
 		updatePercentLabels();
+
+		attackLogic();
 	}
 }
