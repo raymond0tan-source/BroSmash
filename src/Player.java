@@ -7,9 +7,10 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	private static final double DASH_STRENGTH = 15;
-	private static final double DECELERATION = DASH_STRENGTH / 20;
-	private static final double AIR_DECELERATION = DECELERATION * 0.25;
+	private static final double DASH_STRENGTH = 25;
+	private static final double DECELERATION = DASH_STRENGTH / 25;
+	private static final double GRAVITY = 1;
+	private static final double MOMENTUM_PRESERVED = 0.2;
 	private static final double SPEED = DASH_STRENGTH / 2;
 
 	// dash counter in the air (4 dashes total)
@@ -96,25 +97,25 @@ public class Player extends GameObject {
 
 	// dash movement
 	public void dashUp() {
-		changeY = changeY * .5 - DASH_STRENGTH;
+		changeY = changeY * MOMENTUM_PRESERVED - DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
 
 	public void dashDown() {
-		changeY = changeY * .5 + DASH_STRENGTH;
+		changeY = changeY * MOMENTUM_PRESERVED + DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
 
 	public void dashRight() {
-		changeX = changeX * .5 + DASH_STRENGTH;
+		changeX = changeX * MOMENTUM_PRESERVED + DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
 
 	public void dashLeft() {
-		changeX = changeX * .5 - DASH_STRENGTH;
+		changeX = changeX * MOMENTUM_PRESERVED - DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
 	}
@@ -122,15 +123,11 @@ public class Player extends GameObject {
 	// air dash running (allows players to move in the air with no dashes, while
 	// preserving momentum)
 	public void airborneRunRight() {
-		if (changeX < SPEED) {
-			changeX = Math.min(SPEED, changeX + AIR_DECELERATION * 2);
-		}
+		changeX = Math.max(changeX, SPEED / 2);
 	}
 
 	public void airborneRunLeft() {
-		if (changeX > -SPEED) {
-			changeX = Math.max(-SPEED, changeX - AIR_DECELERATION * 2);
-		}
+		changeX = Math.min(changeX, -SPEED / 2);
 	}
 
 	/**
@@ -168,12 +165,16 @@ public class Player extends GameObject {
 	 * - Change character speed based on airborne deceleration
 	 */
 	public void airborneDeleceration() {
-		changeY += DECELERATION; // gravity
+		changeY += GRAVITY; // gravity
+		// slowdown the character if the dash up
+		if(changeY < -SPEED) {
+			changeY += DECELERATION;
+		}
 		// gentle horizontal slowdown so air movement keeps momentum
 		if (changeX > 0) {
-			changeX = Math.max(0, changeX - AIR_DECELERATION);
+			changeX = Math.max(0, changeX - DECELERATION);
 		} else if (changeX < 0) {
-			changeX = Math.min(0, changeX + AIR_DECELERATION);
+			changeX = Math.min(0, changeX + DECELERATION);
 		}
 	}
 
@@ -222,6 +223,9 @@ public class Player extends GameObject {
 		// launches the player
 		changeX += Math.cos(angle) * impulse;
 		changeY += Math.sin(angle) * impulse;
+
+		// ensures the player isn't stuck to the ground
+		airborne = true;
 
 		// stuns player by a tenth of the impulse in seconds or a max of three seconds
 		hitstunTicks = (int) (Math.min(3, impulse / 10) * BroSmash.TICKS_PER_SECOND);

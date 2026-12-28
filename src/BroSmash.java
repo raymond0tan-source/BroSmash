@@ -219,7 +219,7 @@ public class BroSmash extends Game {
 
 	public void p1Attack() {
 		if (XKeyPressed()) {
-			p1.hit(1, 1, p2.getX() - p2.getWidth() / 2, p2.getY() - p2.getHeight() / 2);
+			p1.hit(3, 3, p2.getX() - p2.getWidth() / 2, p2.getY() - p2.getHeight() / 2);
 		}
 	}
 
