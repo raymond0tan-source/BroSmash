@@ -289,6 +289,7 @@ public class BroSmash extends Game {
 		revalidate();
 		repaint();
 	}
+
 	private void attackLogic() {
 		ArrayList<Attack> toRemove = new ArrayList<>();
 
@@ -298,11 +299,22 @@ public class BroSmash extends Game {
 				remove(attack);
 				toRemove.add(attack); // Collect for later removal
 			} else {
+				// player one hits player two
+				if (attack.getPlayer().equals(p1) && !attack.getUsed() && attack.collides(p2)) {
+					p2.hit(attack.getDamage(), attack.getKnockback(), attack.getCenterX(), attack.getCenterY());
+					System.out.print("this ran");
+					attack.use(); // prevents double hitting
+				}
+				// player two hits player one
+				else if (attack.getPlayer().equals(p2) && !attack.getUsed() && attack.collides(p1)) {
+					p1.hit(attack.getDamage(), attack.getKnockback(), attack.getCenterX(), attack.getCenterY());
+					attack.use(); // prevents double hitting
+				}
 				attack.reduceLifeSpan();
 			}
 		}
 
-		// Remove everything from the main list after looping
+		// Remove everything from the attacks after looping
 		if (!toRemove.isEmpty()) {
 			attacks.removeAll(toRemove);
 			revalidate();

@@ -7,7 +7,7 @@ import java.awt.Color;
 
 public class Player extends GameObject {
 
-	private static final double DASH_STRENGTH = 25;
+	private static final double DASH_STRENGTH = 20;
 	private static final double DECELERATION = DASH_STRENGTH / 25;
 	private static final double GRAVITY = 1;
 	private static final double MOMENTUM_PRESERVED = 0.2;
@@ -25,9 +25,11 @@ public class Player extends GameObject {
 	private int hitstunTimer;
 
 	// player direction (might not need this later)
-	private enum Direction {
+	private enum Directions {
 		LEFT, RIGHT, UP, DOWN, STILL
 	}
+
+	Directions direction = Directions.STILL;
 
 	// reference to the game and platform
 	private BroSmash game;
@@ -72,14 +74,17 @@ public class Player extends GameObject {
 	// movement on the ground
 	public void runRight() {
 		changeX = SPEED;
+		direction = Directions.RIGHT;
 	}
 
 	public void runLeft() {
 		changeX = -SPEED;
+		direction = Directions.LEFT;
 	}
 
 	public void standStill() {
 		changeX = 0;
+		direction = Directions.STILL;
 	}
 
 	// dash cooldown
@@ -105,34 +110,40 @@ public class Player extends GameObject {
 		changeY = changeY * MOMENTUM_PRESERVED - DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
+		direction = Directions.UP;
 	}
 
 	public void dashDown() {
 		changeY = changeY * MOMENTUM_PRESERVED + DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
+		direction = Directions.DOWN;
 	}
 
 	public void dashRight() {
 		changeX = changeX * MOMENTUM_PRESERVED + DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
+		direction = Directions.RIGHT;
 	}
 
 	public void dashLeft() {
 		changeX = changeX * MOMENTUM_PRESERVED - DASH_STRENGTH;
 		curDashCooldown = DASH_COOLDOWN;
 		dashesRemaining--;
+		direction = Directions.LEFT;
 	}
 
 	// air dash running (allows players to move in the air with no dashes, while
 	// preserving momentum)
 	public void airborneRunRight() {
 		changeX = Math.max(changeX, SPEED / 2);
+		direction = Directions.RIGHT;
 	}
 
 	public void airborneRunLeft() {
 		changeX = Math.min(changeX, -SPEED / 2);
+		direction = Directions.LEFT;
 	}
 
 	/**
@@ -210,17 +221,30 @@ public class Player extends GameObject {
 	}
 
 	public void attackOne() {
-		game.addAttack(weaponOne.upAttack());
+		switch (direction) {
+		case UP:
+			game.addAttack(weaponOne.upAttack());
+			break;
+		// fall through case
+		case STILL:
+		case DOWN:
+			game.addAttack(weaponOne.downAttack());
+			break;
+		case LEFT:
+			game.addAttack(weaponOne.leftAttack());
+			break;
+		case RIGHT:
+			game.addAttack(weaponOne.rightAttack());
+			break;
+		}
 	}
 
 	/**
 	 * - player was hit
 	 */
 	public void hit(double damage, double knockback, int hitterX, int hitterY) {
-		double centerX = getX() + getWidth() / 2.0;
-		double centerY = getY() + getHeight() / 2.0;
-		double dx = centerX - hitterX;
-		double dy = centerY - hitterY;
+		double dx = getCenterX() - hitterX;
+		double dy = getCenterY() - hitterY;
 		// send other character up if on top of each other
 		if (dx == 0 && dy == 0) {
 			dy = -1;

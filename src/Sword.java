@@ -1,4 +1,3 @@
-
 public class Sword extends Weapon {
 	private Player player;
 
@@ -8,29 +7,38 @@ public class Sword extends Weapon {
 
 	@Override
 	public Attack upAttack() {
-		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 40, 40);
-
-	}
-
-	@Override
-	public Attack leftAttack() {
-		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 10, 10);
-	}
-
-	@Override
-	public Attack rightAttack() {
-		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 10, 10);
+		int width = 10;
+		int height = 200;
+		return new Attack(2, 2 * BroSmash.TICKS_PER_SECOND, player.getCenterX() - width / 2, player.getY() - height,
+				width, height, player);
 	}
 
 	@Override
 	public Attack downAttack() {
-		return new Attack(10, 2 * BroSmash.TICKS_PER_SECOND, player.getX(), player.getY(), 10, 10);
+		int width = 10;
+		int height = 200;
+		return new Attack(2, 2 * BroSmash.TICKS_PER_SECOND, player.getCenterX() - width / 2, player.getBottomY(), width,
+				height, player);
+	}
+
+	@Override
+	public Attack leftAttack() {
+		int width = 200;
+		int height = 10;
+		return new Attack(2, 2 * BroSmash.TICKS_PER_SECOND, player.getX() - width, player.getCenterY() - height / 2,
+				width, height, player);
+	}
+
+	@Override
+	public Attack rightAttack() {
+		int width = 200;
+		int height = 10;
+		return new Attack(2, 2 * BroSmash.TICKS_PER_SECOND, player.getRightX(), player.getCenterY() - height / 2, width,
+				height, player);
 	}
 
 	@Override
 	public void act() {
 		// TODO Auto-generated method stub
-
 	}
-
 }

@@ -18,20 +18,23 @@ public class Attack extends GameObject {
 
 	private Player player; // attacker
 
+	private boolean used;
+
 	/**
 	 * constructor used to for stationary attacks
 	 * 
 	 * @param damage   damage
 	 * @param lifeSpan lifespan
 	 */
-	public Attack(int damage, int lifespan, int posX, int posY, int width, int height) {
+	public Attack(int damage, int lifespan, int posX, int posY, int width, int height, Player player) {
 		this.damage = damage;
 		knockback = damage;
 		this.lifespan = lifespan;
-		setSize(height, width);
-		setX(posX - width / 2);
-		setY(posY - height / 2);
+		setSize(width, height);
+		setX(posX);
+		setY(posY);
 		setColor(Color.ORANGE);
+		this.player = player;
 	}
 
 	public void reduceLifeSpan() {
@@ -41,14 +44,34 @@ public class Attack extends GameObject {
 	public int getLifeSpan() {
 		return lifespan;
 	}
-	
+
 	public int getDamage() {
 		return damage;
 	}
+
 	public int getKnockback() {
 		return knockback;
 	}
-	
+
+	public Player getPlayer() {
+		return player;
+	}
+
+	public int getCenterX() {
+		return getX() - getWidth() / 2;
+	}
+
+	public int getCenterY() {
+		return getX() - getWidth() / 2;
+	}
+
+	public boolean getUsed() {
+		return used;
+	}
+
+	public void use() {
+		used = true;
+	}
 
 	@Override
 	public void act() {
