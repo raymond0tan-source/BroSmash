@@ -188,6 +188,8 @@ public class BroSmash extends Game {
 						p1.airborneRunRight();
 					} else if (AKeyPressed()) {
 						p1.airborneRunLeft();
+					} else if (SKeyPressed()) {
+						p1.airborneRunDown();
 					}
 				}
 			}
@@ -226,6 +228,7 @@ public class BroSmash extends Game {
 			p1.attackOne();
 		}
 	}
+
 	private void p2Attack() {
 		if (IKeyPressed()) {
 			p2.attackOne();
@@ -259,6 +262,8 @@ public class BroSmash extends Game {
 						p2.airborneRunRight();
 					} else if (leftKeyPressed()) {
 						p2.airborneRunLeft();
+					} else if (downKeyPressed()) {
+						p2.airborneRunDown();
 					}
 				}
 			}

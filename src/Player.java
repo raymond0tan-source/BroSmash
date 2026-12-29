@@ -145,6 +145,10 @@ public class Player extends GameObject {
 		changeX = Math.min(changeX, -SPEED / 2);
 		direction = Directions.LEFT;
 	}
+	public void airborneRunDown() {
+		changeY = Math.max(changeY, SPEED / 2);
+		direction = Directions.DOWN;
+	}
 
 	/**
 	 * - @return airborne
@@ -262,8 +266,6 @@ public class Player extends GameObject {
 
 		// stuns player by a tenth of the impulse in seconds or a max of three seconds
 		hitstunTicks = (int) (Math.min(3, impulse / 10) * BroSmash.TICKS_PER_SECOND);
-		System.out.println(hitstunTicks / BroSmash.TICKS_PER_SECOND);
-
 	}
 
 }
