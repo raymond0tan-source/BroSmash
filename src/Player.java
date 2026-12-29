@@ -222,11 +222,11 @@ public class Player extends GameObject {
 
 	public void attackOne() {
 		switch (direction) {
+		case STILL:
 		case UP:
 			game.addAttack(weaponOne.upAttack());
 			break;
 		// fall through case
-		case STILL:
 		case DOWN:
 			game.addAttack(weaponOne.downAttack());
 			break;

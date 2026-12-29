@@ -226,6 +226,11 @@ public class BroSmash extends Game {
 			p1.attackOne();
 		}
 	}
+	private void p2Attack() {
+		if (IKeyPressed()) {
+			p2.attackOne();
+		}
+	}
 
 	/**
 	 * - checks and moves player two
@@ -302,7 +307,6 @@ public class BroSmash extends Game {
 				// player one hits player two
 				if (attack.getPlayer().equals(p1) && !attack.getUsed() && attack.collides(p2)) {
 					p2.hit(attack.getDamage(), attack.getKnockback(), attack.getCenterX(), attack.getCenterY());
-					System.out.print("this ran");
 					attack.use(); // prevents double hitting
 				}
 				// player two hits player one
@@ -334,6 +338,7 @@ public class BroSmash extends Game {
 		p1Movement();
 		p1Attack();
 		p2Movement();
+		p2Attack();
 		updatePercentLabels();
 
 		attackLogic();
