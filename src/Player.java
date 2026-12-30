@@ -21,8 +21,9 @@ public class Player extends GameObject {
 	private static final int DASH_COOLDOWN = (int) (BroSmash.TICKS_PER_SECOND * .25); // .25 second dash cooldown
 	private int curDashCooldown;
 
-	// hitstun timer in ticks
-	private int hitstunTimer;
+	// sword attack cooldown (1 second)
+	private static final int ATTACK_COOLDOWN = BroSmash.TICKS_PER_SECOND;
+	private int curAttackCooldown;
 
 	// player direction (might not need this later)
 	private enum Directions {
@@ -52,7 +53,7 @@ public class Player extends GameObject {
 	Weapon weaponThree;
 
 	/**
-	 * - creates player (centered) at (posX,posY)
+- - creates player (centered) at (posX,posY)
 	 */
 	public Player(BroSmash game, int posX, int posY, Platform platform, Color color) {
 		this.game = game;
@@ -69,6 +70,9 @@ public class Player extends GameObject {
 
 	@Override
 	public void act() {
+		if (curAttackCooldown > 0) {
+			curAttackCooldown--;
+		}
 	}
 
 	// movement on the ground
@@ -145,13 +149,14 @@ public class Player extends GameObject {
 		changeX = Math.min(changeX, -SPEED / 2);
 		direction = Directions.LEFT;
 	}
+
 	public void airborneRunDown() {
 		changeY = Math.max(changeY, SPEED / 2);
 		direction = Directions.DOWN;
 	}
 
 	/**
-	 * - @return airborne
+- - @return airborne
 	 */
 	public boolean getAirborne() {
 		return airborne;
@@ -182,7 +187,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-	 * - Change character speed based on airborne deceleration
+- - Change character speed based on airborne deceleration
 	 */
 	public void airborneDeleceration() {
 		changeY += GRAVITY; // gravity
@@ -199,7 +204,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-	 * - moves player
+- - moves player
 	 */
 	public void movePlayer() {
 		setX(getX() + (int) changeX);
@@ -211,7 +216,7 @@ public class Player extends GameObject {
 	}
 
 	public boolean isInHitstun() {
-		if (hitstunTimer > 0) {
+		if (hitstunTicks > 0) {
 			return true;
 		} else {
 			return false;
@@ -225,26 +230,25 @@ public class Player extends GameObject {
 	}
 
 	public void attackOne() {
-		switch (direction) {
-		case STILL:
-		case UP:
-			game.addAttack(weaponOne.upAttack());
-			break;
-		// fall through case
-		case DOWN:
-			game.addAttack(weaponOne.downAttack());
-			break;
-		case LEFT:
-			game.addAttack(weaponOne.leftAttack());
-			break;
-		case RIGHT:
-			game.addAttack(weaponOne.rightAttack());
-			break;
+		if (curAttackCooldown > 0) {
+			return;
 		}
+
+		if (direction == Directions.STILL || direction == Directions.UP) {
+			game.addAttack(weaponOne.upAttack());
+		} else if (direction == Directions.DOWN) {
+			game.addAttack(weaponOne.downAttack());
+		} else if (direction == Directions.LEFT) {
+			game.addAttack(weaponOne.leftAttack());
+		} else if (direction == Directions.RIGHT) {
+			game.addAttack(weaponOne.rightAttack());
+		}
+
+		curAttackCooldown = ATTACK_COOLDOWN;
 	}
 
 	/**
-	 * - player was hit
+- - player was hit
 	 */
 	public void hit(double damage, double knockback, int hitterX, int hitterY) {
 		double dx = getCenterX() - hitterX;

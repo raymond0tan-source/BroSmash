@@ -21,10 +21,10 @@ public class Attack extends GameObject {
 	private boolean used;
 
 	/**
-	 * constructor used to for stationary attacks
-	 * 
-	 * @param damage   damage
-	 * @param lifeSpan lifespan
+- constructor used to for stationary attacks
+- 
+- @param damage   damage
+- @param lifeSpan lifespan
 	 */
 	public Attack(int damage, int lifespan, int posX, int posY, int width, int height, Player player) {
 		this.damage = damage;
@@ -58,11 +58,11 @@ public class Attack extends GameObject {
 	}
 
 	public int getCenterX() {
-		return getX() - getWidth() / 2;
+		return getX() + getWidth() / 2;
 	}
 
 	public int getCenterY() {
-		return getX() - getWidth() / 2;
+		return getY() + getHeight() / 2;
 	}
 
 	public boolean getUsed() {

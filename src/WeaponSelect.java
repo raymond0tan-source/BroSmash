@@ -1,4 +1,3 @@
-
 /*
 - Jimmy Makedon
 - 2026-11-02
@@ -25,9 +24,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * the weapon select screen, with 3 circular buttons on the left and 3 on the
- * right that grow when hovered over over a single default background and cannot
- * be pressed yet.
+- the weapon select screen, with 3 circular buttons on the left and 3 on the
+- right that grow when hovered over over a single default background and cannot
+- be pressed yet.
  */
 public class WeaponSelect extends JPanel implements ActionListener {
 	private static final double HOVER_GROWTH = 1.1; // buttons grow by 10% while the mouse is over them
@@ -48,8 +47,8 @@ public class WeaponSelect extends JPanel implements ActionListener {
 	private JButton play; // Jimmy this is the actual play button, make it look better later
 
 	/**
-	 * one listener shared by all of the buttons, it makes the button grow while the
-	 * mouse is over it
+- one listener shared by all of the buttons, it makes the button grow while the
+- mouse is over it
 	 */
 	private final MouseAdapter buttonHoverListener = new MouseAdapter() {
 		// how much the hovered button grew by, so it can shrink back by the same amount
@@ -57,9 +56,9 @@ public class WeaponSelect extends JPanel implements ActionListener {
 		int changeY;
 
 		/**
-		 * changes the colors and size of the button the mouse just entered
+- changes the colors and size of the button the mouse just entered
 		 *
-		 * @param e the mouse event, used to find which button was entered
+- @param e the mouse event, used to find which button was entered
 		 */
 		@Override
 		public void mouseEntered(MouseEvent e) {
@@ -81,9 +80,9 @@ public class WeaponSelect extends JPanel implements ActionListener {
 		}
 
 		/**
-		 * puts the colors and size back to normal when the mouse leaves a button
+- puts the colors and size back to normal when the mouse leaves a button
 		 *
-		 * @param e the mouse event, used to find which button was exited
+- @param e the mouse event, used to find which button was exited
 		 */
 		@Override
 		public void mouseExited(MouseEvent e) {
@@ -102,9 +101,9 @@ public class WeaponSelect extends JPanel implements ActionListener {
 	};
 
 	/**
-	 * creates the weapon select screen, covering the whole game window
+- creates the weapon select screen, covering the whole game window
 	 *
-	 * @param game the main game window
+- @param game the main game window
 	 */
 	public WeaponSelect(BroSmash game) {
 		this.game = game;
@@ -154,33 +153,41 @@ public class WeaponSelect extends JPanel implements ActionListener {
 		add(right3);
 		add(play);
 
-		// set default background, added last so it is drawn behind everything else
-		curBackground = new JLabel(defaultBackground);
+		// set default background if available
+		ImageIcon rawBg = new ImageIcon("WeaponSelectDefaultBackground.png");
+		if (rawBg.getIconWidth() > 0) {
+			defaultBackground = loadScaledIcon("WeaponSelectDefaultBackground.png", width, height);
+			curBackground = new JLabel(defaultBackground);
+		} else {
+			curBackground = new JLabel();
+			curBackground.setOpaque(true);
+			curBackground.setBackground(Color.BLACK);
+		}
 		curBackground.setBounds(0, 0, width, height);
 		add(curBackground);
 	}
 
 	/**
-	 * loads an image from a file and scales it to the given size
+- loads an image from a file and scales it to the given size
 	 *
-	 * @param fileName the name of the image file
-	 * @param sizeX    the width to scale the image to
-	 * @param sizeY    the height to scale the image to
-	 * @return the scaled image as an icon
+- @param fileName the name of the image file
+- @param sizeX    the width to scale the image to
+- @param sizeY    the height to scale the image to
+- @return the scaled image as an icon
 	 */
 	private ImageIcon loadScaledIcon(String fileName, int sizeX, int sizeY) {
 		return new ImageIcon(new ImageIcon(fileName).getImage().getScaledInstance(sizeX, sizeY, Image.SCALE_SMOOTH));
 	}
 
 	/**
-	 * creates an unpressable circular button that still responds to hover
+- creates an unpressable circular button that still responds to hover
 	 *
-	 * @param text     the text on the button
-	 * @param posX     the x position of the button
-	 * @param posY     the y position of the button
-	 * @param diameter the width and height of the circle
-	 * @param font     the font of the text on the button
-	 * @return the finished button
+- @param text     the text on the button
+- @param posX     the x position of the button
+- @param posY     the y position of the button
+- @param diameter the width and height of the circle
+- @param font     the font of the text on the button
+- @return the finished button
 	 */
 	private JButton makeButton(String text, int posX, int posY, int diameter, Font font) {
 		CircleButton button = new CircleButton(text);
@@ -211,7 +218,7 @@ public class WeaponSelect extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * custom JButton drawn as a circle
+- custom JButton drawn as a circle
 	 */
 	private static class CircleButton extends JButton {
 		public CircleButton(String text) {

@@ -1,4 +1,3 @@
-
 abstract class Weapon extends GameObject {
 	// ensure that each weapon class has all four attacks
 	public abstract Attack upAttack();
