@@ -226,12 +226,20 @@ public class BroSmash extends Game {
 	private void p1Attack() {
 		if (XKeyPressed()) {
 			p1.attackOne();
+		} else if (CKeyPressed()) {
+			p1.attackTwo();
+		} else if (VKeyPressed()) {
+			p1.attackThree();
 		}
 	}
 
 	private void p2Attack() {
 		if (IKeyPressed()) {
 			p2.attackOne();
+		} else if (OKeyPressed()) {
+			p2.attackTwo();
+		} else if (PKeyPressed()) {
+			p2.attackThree();
 		}
 	}
 
@@ -309,6 +317,7 @@ public class BroSmash extends Game {
 				remove(attack);
 				toRemove.add(attack); // Collect for later removal
 			} else {
+				attack.change();
 				// player one hits player two
 				if (attack.getPlayer().equals(p1) && !attack.getUsed() && attack.collides(p2)) {
 					p2.hit(attack.getDamage(), attack.getKnockback(), attack.getCenterX(), attack.getCenterY());

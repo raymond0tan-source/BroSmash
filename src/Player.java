@@ -49,11 +49,11 @@ public class Player extends GameObject {
 
 	// weapons
 	Weapon weaponOne = new Sword(this);
-	Weapon weaponTwo;
-	Weapon weaponThree;
+	Weapon weaponTwo = new Pistol(this);
+	Weapon weaponThree = new Fist(this);
 
 	/**
-- - creates player (centered) at (posX,posY)
+	 * - - creates player (centered) at (posX,posY)
 	 */
 	public Player(BroSmash game, int posX, int posY, Platform platform, Color color) {
 		this.game = game;
@@ -156,7 +156,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-- - @return airborne
+	 * - - @return airborne
 	 */
 	public boolean getAirborne() {
 		return airborne;
@@ -187,7 +187,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-- - Change character speed based on airborne deceleration
+	 * - - Change character speed based on airborne deceleration
 	 */
 	public void airborneDeleceration() {
 		changeY += GRAVITY; // gravity
@@ -204,7 +204,7 @@ public class Player extends GameObject {
 	}
 
 	/**
-- - moves player
+	 * - - moves player
 	 */
 	public void movePlayer() {
 		setX(getX() + (int) changeX);
@@ -247,8 +247,44 @@ public class Player extends GameObject {
 		curAttackCooldown = ATTACK_COOLDOWN;
 	}
 
+	public void attackTwo() {
+		if (curAttackCooldown > 0) {
+			return;
+		}
+
+		if (direction == Directions.STILL || direction == Directions.UP) {
+			game.addAttack(weaponTwo.upAttack());
+		} else if (direction == Directions.DOWN) {
+			game.addAttack(weaponTwo.downAttack());
+		} else if (direction == Directions.LEFT) {
+			game.addAttack(weaponTwo.leftAttack());
+		} else if (direction == Directions.RIGHT) {
+			game.addAttack(weaponTwo.rightAttack());
+		}
+
+		curAttackCooldown = ATTACK_COOLDOWN;
+	}
+
+	public void attackThree() {
+		if (curAttackCooldown > 0) {
+			return;
+		}
+
+		if (direction == Directions.STILL || direction == Directions.UP) {
+			game.addAttack(weaponThree.upAttack());
+		} else if (direction == Directions.DOWN) {
+			game.addAttack(weaponThree.downAttack());
+		} else if (direction == Directions.LEFT) {
+			game.addAttack(weaponThree.leftAttack());
+		} else if (direction == Directions.RIGHT) {
+			game.addAttack(weaponThree.rightAttack());
+		}
+
+		curAttackCooldown = ATTACK_COOLDOWN;
+	}
+
 	/**
-- - player was hit
+	 * - - player was hit
 	 */
 	public void hit(double damage, double knockback, int hitterX, int hitterY) {
 		double dx = getCenterX() - hitterX;
