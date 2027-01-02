@@ -35,6 +35,10 @@ public class Player extends GameObject {
 	// reference to the game and platform
 	private BroSmash game;
 	private Platform platform;
+	
+	// starting position
+	final int START_X;
+	final int START_Y;
 
 	// change in speed
 	private double changeX;
@@ -51,6 +55,9 @@ public class Player extends GameObject {
 	Weapon weaponOne = new Sword(this);
 	Weapon weaponTwo = new Pistol(this);
 	Weapon weaponThree = new Fist(this);
+	
+	// lives
+	private int lives = BroSmash.STARTING_LIVES;
 
 	/**
 	 * - - creates player (centered) at (posX,posY)
@@ -62,6 +69,8 @@ public class Player extends GameObject {
 		int width = (int) (height * .65); // width is 65% of height
 		setSize(width, height);
 		setColor(color);
+		START_X = posX;
+		START_Y = posY;
 
 		setX(posX - width / 2);
 		setY(posY - height / 2);
@@ -307,5 +316,23 @@ public class Player extends GameObject {
 		// stuns player by a tenth of the impulse in seconds or a max of three seconds
 		hitstunTicks = (int) (Math.min(3, impulse / 10) * BroSmash.TICKS_PER_SECOND);
 	}
+	
+	/**
+	 * reset the players stats once they die
+	 */
+	public void die() {
+		lives--;
+		setX(START_X);
+		changeX = 0;
+		setY(START_Y);
+		changeY = 0;
+		damagePercent = 0;
+		
+	}
+
+	public int getLives() {
+		return lives;
+	}
+	
 
 }

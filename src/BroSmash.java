@@ -14,6 +14,8 @@ import javax.swing.JLabel;
 public class BroSmash extends Game {
 	// ------------------- Screen Transfer Logic -------------------
 
+	public static final int STARTING_LIVES = 5;
+
 	// constants for game loop
 	public static final int DELAY_TIME = 20; // delay in ms
 	public static final int TICKS_PER_SECOND = 1000 / DELAY_TIME;
@@ -36,6 +38,9 @@ public class BroSmash extends Game {
 	// bare-bones percent displays
 	private JLabel p1PercentLabel;
 	private JLabel p2PercentLabel;
+
+	private JLabel p1LivesLabel;
+	private JLabel p2LivesLabel;
 
 	// platform
 	Platform platform;
@@ -130,35 +135,53 @@ public class BroSmash extends Game {
 		platform = new Platform(getFieldWidth() / 4, (int) (getFieldHeight() * 0.7), getFieldWidth() / 2, 25);
 		add(platform);
 
-		int platRight = platform.getX() + platform.getWidth();
-		int p2SpawnX = platRight - (int) (getFieldHeight() * .10 * .65);
-		int p2SpawnY = platform.getY() - 100;
+		int p1SpawnX = platform.getX() + (int) (getFieldHeight() * .065);
+		int p2SpawnX = platform.getRightX() - (int) (getFieldHeight() * .065);
+		int SpawnY = platform.getY() - 200;
 
-		p1 = new Player(this, getFieldWidth() / 2, 100, platform, Color.RED); // create players
-		p2 = new Player(this, p2SpawnX, p2SpawnY, platform, Color.CYAN);
+		p1 = new Player(this, p1SpawnX, SpawnY, platform, Color.RED); // create players
+		p2 = new Player(this, p2SpawnX, SpawnY, platform, Color.CYAN);
 
 		add(p2);
 		add(p1);
-
-		p1PercentLabel = new JLabel("0%");
+		
+		int labelLength = 150;
+		int labelWidth = 30;
+		int incrementX = 50;
+		int incrementY = 20;
+		
+		p1PercentLabel = new JLabel("(P1) Damage Percent: 0%");
 		p1PercentLabel.setForeground(Color.WHITE);
-		p1PercentLabel.setBounds(50, 20, 100, 30);
+		p1PercentLabel.setBounds(incrementX, incrementY, labelLength, labelWidth);
 		add(p1PercentLabel);
 
-		p2PercentLabel = new JLabel("0%");
+		p2PercentLabel = new JLabel("(P2) Damage Percent: 0%");
 		p2PercentLabel.setForeground(Color.WHITE);
-		p2PercentLabel.setBounds(getFieldWidth() - 150, 20, 100, 30);
+		p2PercentLabel.setBounds(getFieldWidth() - labelLength - incrementX, incrementY, labelLength, labelWidth);
 		add(p2PercentLabel);
+
+		p1LivesLabel = new JLabel("(P1) Lives:" + STARTING_LIVES);
+		p1LivesLabel.setForeground(Color.WHITE);
+		p1LivesLabel.setBounds(incrementX, incrementY * 2, labelLength, labelWidth);
+		add(p1LivesLabel);
+
+		p2LivesLabel = new JLabel("(P1) Lives:" + STARTING_LIVES);
+		p2LivesLabel.setForeground(Color.WHITE);
+		p2LivesLabel.setBounds(getFieldWidth() - labelLength - incrementX, incrementY * 2, labelLength, labelWidth);
+		add(p2LivesLabel);
 
 		gameRunning = true;
 	}
 
-	private void updatePercentLabels() {
+	private void updateLabels() {
 		int p1Display = (int) (p1.getDamagePercent() * 100);
 		int p2Display = (int) (p2.getDamagePercent() * 100);
 
-		p1PercentLabel.setText(p1Display + "%");
-		p2PercentLabel.setText(p2Display + "%");
+		p1PercentLabel.setText("(P1) Damage Percent: " + p1Display + "%");
+		p2PercentLabel.setText("(P2) Damage Percent: " + p2Display + "%");
+		
+		p1LivesLabel.setText("(P1) Lives:" + p1.getLives());
+		p2LivesLabel.setText("(P2) Lives:" + p2.getLives());
 	}
 
 	/**
@@ -340,6 +363,25 @@ public class BroSmash extends Game {
 		}
 	}
 
+	private boolean isDead(Player player) {
+		// check if the center of the player exits the screen
+		return player.getCenterX() < 0 || player.getCenterX() > getFieldWidth() || player.getCenterY() < 0
+				|| player.getCenterY() > getFieldHeight();
+	}
+	
+	private void checkP1Death() {
+		if(isDead(p1)) {
+			p1.die();
+		}
+	}
+	
+	private void checkP2Death() {
+		if(isDead(p2)) {
+			p2.die();
+		}
+	}
+	
+
 	/**
 	 * - runs every tick of delay
 	 */
@@ -351,9 +393,11 @@ public class BroSmash extends Game {
 		}
 		p1Movement();
 		p1Attack();
+		checkP1Death();
 		p2Movement();
 		p2Attack();
-		updatePercentLabels();
+		checkP2Death();
+		updateLabels();
 
 		attackLogic();
 	}
